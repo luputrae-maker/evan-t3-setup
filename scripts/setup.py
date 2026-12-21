@@ -15,6 +15,7 @@ PACK = Path(__file__).resolve().parents[1] / "pack"
 SHARED = Path(".agents/skills")
 CLIENTS = (Path(".claude"), Path(".codex"), Path(".config/opencode"), Path(".cursor"))
 CURSOR_PLUGIN = Path(".cursor/plugins/local/evan-portable")
+LOCAL_BIN = Path(".local/bin")
 BEGIN = "<!-- evan-portable-setup:begin -->"
 END = "<!-- evan-portable-setup:end -->"
 REQUIRED_SKILLS = (
@@ -110,7 +111,7 @@ def merge_toml(current, path, desired, preserve):
     blocks = []
     for name, definition in desired.items():
         if name not in existing:
-            fields = [f"{key} = {json.dumps(value)}" for key, value in definition.items()]
+            fields = [f"{key} = {json.dumps(value, ensure_ascii=False)}" for key, value in definition.items()]
             blocks.append("\n".join([f"[mcp_servers.{name}]", "enabled = false", *fields]))
     if not blocks:
         return current
@@ -127,10 +128,17 @@ def payload(home, options, preserve):
     for name in POLICIES:
         if f"<!-- {name}:begin -->" not in instructions or f"<!-- {name}:end -->" not in instructions:
             raise SetupError(f"Missing required instruction section {name}")
-    skills = sorted(path.parent for path in (PACK / "skills").glob("*/SKILL.md"))
-    absent = sorted(set(REQUIRED_SKILLS) - {path.name for path in skills})
+    inventory = PACK / "skills-manifest.json"
+    exported = decode_json(Entry.file(inventory.read_bytes()), inventory.name).get("exported")
+    if not isinstance(exported, dict):
+        raise SetupError("Expected an exported skill map in skills-manifest.json")
+    skills = {path.parent.name for path in (PACK / "skills").glob("*/SKILL.md") if path.is_file()}
+    absent = sorted((set(REQUIRED_SKILLS) | exported.keys()) - skills)
     if absent:
         raise SetupError(f"Missing required skills: {', '.join(absent)}")
+    unlisted = sorted(skills - exported.keys())
+    if unlisted:
+        raise SetupError(f"Skills missing from the manifest: {', '.join(unlisted)}")
     checker = Path(__file__).with_name("antislop-check")
     desired = {Path(".local/share/evan-t3-setup/antislop-check"): (Entry.file(checker.read_bytes(), 0o700), False)}
 
@@ -141,12 +149,17 @@ def payload(home, options, preserve):
             if not source.is_file():
                 continue
             relative = destination / source.relative_to(root)
+            if relative.parent == LOCAL_BIN:
+                existing = home.path(relative)
+                if existing.is_symlink() or existing.exists():
+                    preserve(relative)
+                    continue
             mode = 0o700 if source.stat().st_mode & 0o111 else 0o600
             desired[relative] = (Entry.file(source.read_bytes(), mode), False)
-    for skill in skills:
+    for skill in sorted(exported):
         for client in CLIENTS:
-            link = client / "skills" / skill.name
-            target = os.path.relpath(SHARED / skill.name, link.parent)
+            link = client / "skills" / skill
+            target = os.path.relpath(SHARED / skill, link.parent)
             desired[link] = (Entry.link(target), False)
 
     rules = [
@@ -194,6 +207,11 @@ def payload(home, options, preserve):
                 continue
             if client in ("claude", "cursor") and not (spec.get("default") or options.get("with_local_mcp")):
                 continue
+            if spec.get("home_command"):
+                target = LOCAL_BIN / spec["command"]
+                if target.parent != LOCAL_BIN:
+                    raise SetupError(f"Invalid local MCP command for {name}")
+                spec = {**spec, "command": str(home.root / target)}
             servers[name] = server_def(spec, client)
         current = home.read(path)
         merged = (merge_toml(current, path, servers, preserve) if client == "codex"
@@ -263,9 +281,9 @@ def main():
         else:
             manifest = manifest or {"files": {}, "options": {}}
 
-            def preserve(path, name):
+            def preserve(path, name=None):
                 if args.dry_run:
-                    print(f"Preserve MCP {name} at {path}")
+                    print(f"Preserve MCP {name} at {path}" if name else f"Preserve existing {path}")
 
             desired, skill_count = payload(home, options, preserve)
             if args.verify:
@@ -292,7 +310,7 @@ def main():
                 print(f"Would {'write' if after else 'remove'} {path}")
             print(f"Dry run: {len(changes)} change(s), no writes.")
             return
-        commit(home, changes, {} if args.uninstall else manifest, options, args.uninstall)
+        commit(home, changes, manifest, options, args.uninstall)
         print(f"{'Restored' if args.uninstall else 'Installed'} {len(changes)} change(s).")
 
 

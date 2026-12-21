@@ -1,3 +1,4 @@
+import errno
 import fcntl
 import hashlib
 import json
@@ -120,6 +121,16 @@ class Home:
         finally:
             temporary.unlink(missing_ok=True)
 
+    def remove_empty_dir(self, relative):
+        path = self.path(relative)
+        if path.is_symlink():
+            return
+        try:
+            path.rmdir()
+        except OSError as error:
+            if error.errno not in (errno.ENOENT, errno.ENOTDIR, errno.ENOTEMPTY, errno.EEXIST):
+                raise
+
     @contextmanager
     def lock(self, read_only):
         fd = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY)
@@ -159,17 +170,32 @@ def recover(home, pending):
         ready.append((path, after))
     for path, entry in ready:
         home.write(path, entry)
+    for name in pending.get("remove_dirs", []):
+        home.remove_empty_dir(Path(name))
     manifest = pending["manifest"]
     home.write(MANIFEST, Entry.file(encode_json(manifest)) if manifest else None)
-    home.write(PENDING, None)
     for index in range(len(pending["changes"])):
         home.write(transaction / "after" / str(index), None)
+    home.remove_empty_dir(transaction / "after")
+    home.write(PENDING, None)
+
+
+def tracked_directories(home, changes, directories):
+    owned = {Path(name) for name in directories}
+    for path, (_, after) in changes.items():
+        if after:
+            for parent in path.parents:
+                if parent != Path(".") and not home.path(parent).exists():
+                    owned.add(parent)
+    return [str(path) for path in sorted(owned, key=lambda path: (-len(path.parts), str(path)))]
 
 
 def commit(home, changes, manifest, options, uninstall):
     transaction = STATE / "backups" / (
         datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + "-" + uuid.uuid4().hex[:8]
     )
+    # Journal directory ownership before creating any destination directories.
+    directories = tracked_directories(home, changes, manifest.get("directories", []))
     records = {}
     for index, (path, (before, after)) in enumerate(changes.items()):
         original = transaction / "before" / str(index)
@@ -188,7 +214,13 @@ def commit(home, changes, manifest, options, uninstall):
             manifest["files"][name]["installed"] = fingerprint(after)
     if not uninstall:
         manifest["options"] = options
-    pending = {"transaction": str(transaction), "changes": records, "manifest": manifest}
+        manifest["directories"] = directories
+    pending = {
+        "transaction": str(transaction),
+        "changes": records,
+        "manifest": {} if uninstall else manifest,
+        "remove_dirs": directories if uninstall else [],
+    }
     home.write(transaction / "index.json", Entry.file(encode_json(records)))
     home.write(PENDING, Entry.file(encode_json(pending)))
     recover(home, pending)

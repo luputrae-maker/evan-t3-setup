@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+PATH="$HOME/.local/bin${HOMEBREW_PREFIX:+:$HOMEBREW_PREFIX/bin}:${PATH:-/usr/bin:/bin}:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+
+if ! command -v github-mcp-server >/dev/null 2>&1; then
+    printf '%s\n' 'mcp-github: install the approved github-mcp-server binary.' >&2
+    exit 1
+fi
+
+if [ -z "${GITHUB_PERSONAL_ACCESS_TOKEN-}" ]; then
+    if ! GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token 2>/dev/null) || [ -z "$GITHUB_PERSONAL_ACCESS_TOKEN" ]; then
+        printf '%s\n' 'mcp-github: sign in with GitHub CLI or provide GITHUB_PERSONAL_ACCESS_TOKEN from your credential store.' >&2
+        exit 1
+    fi
+fi
+
+export GITHUB_PERSONAL_ACCESS_TOKEN
+exec github-mcp-server stdio

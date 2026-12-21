@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/rampstackco/claude-skills",
+  "commit": "482c9bf74697fc1e311bd4dca5ce301f046c4b76",
+  "source_directory": "skills/accessibility-audit",
+  "license": "MIT; see LICENSE",
+  "source_sha256": {
+    "README.md": "5d7c73e331b5b62fb8273bd5ec2e534a13446fb6cdcb35fae87d74fd95e0c211",
+    "SKILL.md": "1c599e4a84886f67f9ab1c60ec7d95a9289b17d3a948e5d8c227bdfcb082a1e3",
+    "references/wcag-quick-reference.md": "4d70c669894200c64c9940dbec2ddf959173d7ad8d9dcb594206ea0c18d3cd8e",
+    "references/aria-patterns.md": "de9cb4934e62903d7d1676b4d4166a43f47e742bdcfd247ca8364c697b779b63",
+    "references/audit-report-template.md": "0ed3d29c53a7f25ad2a72f5918181fd7f7e871d3253e3c66816baac425e09b87"
+  },
+  "adaptations": "Pi instruction wrapper; original SKILL preserved as UPSTREAM.md when replaced. Local optional scope and safety notes. No upstream code executed.",
+  "optimization_2026_10_17": {
+    "summary": "Local routing/description optimization; upstream content otherwise unchanged.",
+    "previous_sha256": {
+      "SKILL.md": "6d574acfc91a827d784dd4bee71249b96f1729ae9834a96ca4571da3902f2c36"
+    },
+    "previous_provenance_sha256": "a9e9c7d6eb3f034606aa418561907d60c816bc055d131df63d2aeee44d54449a",
+    "runtime_guidance_2026_10_17": {
+      "summary": "Added machine-local validated runtime/browser-launch guidance.",
+      "previous_sha256": {
+        "SKILL.md": "eb4114a45ed342398fa96917fe12e431bd1680c507c65ce44fa2346f5cf871b5"
+      },
+      "previous_provenance_sha256": "6ee01ee90340bb1b0876afb0321752f03bf3bc6bc81f082a5f43c2898628a7df"
+    }
+  }
+}

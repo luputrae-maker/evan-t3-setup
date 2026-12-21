@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+
+PATH="$HOME/.local/bin${HOMEBREW_PREFIX:+:$HOMEBREW_PREFIX/bin}:${PATH:-/usr/bin:/bin}:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+
+: "${GBRAIN_MCP_URL:?Set GBRAIN_MCP_URL to your approved GBrain MCP endpoint.}"
+: "${GBRAIN_AUTH:?Supply GBRAIN_AUTH from your credential store.}"
+
+authority=${GBRAIN_MCP_URL#*://}
+authority=${authority%%/*}
+case "$GBRAIN_MCP_URL" in
+    *[@?#]*|*[[:space:]]*|*\\*) authority= ;;
+esac
+case "$GBRAIN_MCP_URL" in
+    https://*) ;;
+    http://*)
+        case "$authority" in
+            localhost|127.0.0.1|\[::1\]) port=0 ;;
+            localhost:*|127.0.0.1:*) port=${authority#*:} ;;
+            \[::1\]:*) port=${authority#\[::1\]:} ;;
+            *) port= ;;
+        esac
+        case "$port" in
+            ''|*[!0-9]*) authority= ;;
+        esac
+        ;;
+    *) authority= ;;
+esac
+if [ -z "$authority" ]; then
+    printf '%s\n' 'mcp-gbrain: use an HTTPS or loopback HTTP endpoint without embedded credentials, query, or fragment.' >&2
+    exit 1
+fi
+
+if ! command -v mcp-remote >/dev/null 2>&1; then
+    printf '%s\n' 'mcp-gbrain: install an approved mcp-remote binary.' >&2
+    exit 1
+fi
+
+exec mcp-remote "$GBRAIN_MCP_URL" --header 'Authorization:${GBRAIN_AUTH}' --transport http-only

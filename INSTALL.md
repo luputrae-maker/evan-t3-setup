@@ -42,7 +42,7 @@ After reviewing the dry run, apply and verify against your regular home.
 	./scripts/verify.sh
 ```
 
-The installer defaults to `$HOME`. Pass `--home DIR` to select a different location. It links skills from the installed shared store at `~/.agents/skills`. A second install with the same inputs and unchanged files has nothing to apply.
+The installer defaults to `$HOME`. Pass `--home DIR` to select a different location. It links skills from the installed shared store at `~/.agents/skills`. Verification checks each skill in the [skill manifest](pack/skills-manifest.json) and the global instruction blocks. A second install with the same inputs and unchanged files has nothing to apply.
 
 Claude Code, Codex, and OpenCode get managed blocks in their global Markdown files. For Cursor, the installer prepares a local plugin at `~/.cursor/plugins/local/evan-portable/`. If your Cursor build or CLI does not load local plugin rules, run **Open Customize** from the command palette and select **Rules → User Rules**. Older builds list User Rules in Settings. Copy the rendered instructions between the managed markers in `~/.cursor/plugins/local/evan-portable/rules/setup.mdc` into User Rules. When you choose a native provider in T3, its own agent applies its instructions. Verify that it sees them in a fresh session before relying on the policy.
 
@@ -59,7 +59,7 @@ Review the uninstall dry run before restoring.
 	./install.sh --uninstall
 ```
 
-Pass the same `--home DIR` if you installed to an alternate home. Backups stay under `~/.local/state/evan-t3-setup/backups/` in the selected home. Treat that directory as private because it contains original configuration. If a file changed since installation, uninstall stops and preserves the edit. Compare your current file with its backup and merge your edits before retrying, or restore the managed portions manually.
+Pass the same `--home DIR` if you installed to an alternate home. Uninstall removes empty directories recorded when it installed the files. Earlier versions did not record directory ownership, so upgrades can leave empty directories from those installations. Backups stay under `~/.local/state/evan-t3-setup/backups/` in the selected home. Treat that directory as private because it contains original configuration. If a file changed since installation, uninstall stops and preserves the edit. Compare your current file with its backup and merge your edits before retrying, or restore the managed portions manually.
 
 ## Sign in to your accounts
 
@@ -85,6 +85,20 @@ The base installer adds Figma and Mobbin definitions to Claude Code and Cursor. 
 
 See [pack/mcp.json](pack/mcp.json) for transports, expected command names, and environment variable names. Some local commands in the catalog are adapter names from the old setup. Install an approved server and change the configured command to its installed executable, or provide a local shim under the catalog name. For Pencil, use the MCP executable supplied by its approved Cursor extension. Set values through your approved local environment or provider UI. Enable only servers you need. A verified config entry means the address or command was written. Complete your own connection test after sign-in.
 
+### Configure GitHub, GBrain, and YouTrack
+
+The installer adds `mcp-github`, `mcp-gbrain`, and `mcp-youtrack` under `~/.local/bin` when those paths are free. An existing launcher stays in place. New MCP entries use the launcher path under the selected home. Each launcher searches your home bin, `PATH`, and the standard Apple Silicon and Intel Homebrew prefixes. Set `HOMEBREW_PREFIX` for a different Homebrew location.
+
+On upgrades, existing MCP entries keep their configured command. If a GUI client cannot find a bare launcher name, edit that entry to use the absolute path to its launcher under your home, or add `~/.local/bin` to the client's launch environment.
+
+| Launcher | Setup on the target Mac |
+| --- | --- |
+| `mcp-github` | Put the approved `github-mcp-server` binary on the path. Sign in with `gh auth login` to use the active CLI login at runtime, or supply `GITHUB_PERSONAL_ACCESS_TOKEN` through your approved credential store. |
+| `mcp-gbrain` | Install an approved `mcp-remote` executable that supports environment placeholders in headers. Set `GBRAIN_MCP_URL` to the full GBrain MCP endpoint. Use HTTPS for a remote deployment. HTTP is accepted for a loopback endpoint. Supply the complete authorization header value as `GBRAIN_AUTH`, including its scheme when required. |
+| `mcp-youtrack` | Install an approved `mcp-remote` executable that supports environment placeholders in headers. Set `YOUTRACK_URL` to your HTTPS YouTrack site or its full `/mcp` URL. Supply the permanent token as `YOUTRACK_TOKEN`. The launcher adds the Bearer scheme. The launcher uses the bundled Python compatibility shim for discovery responses. |
+
+Provide the environment to the MCP client process through your approved launcher or secret manager. A terminal export only reaches applications started from that terminal. The wrappers keep credentials out of the checkout and out of server command arguments. The Studio-specific secret files are unnecessary. If you use YouTrack's native Streamable HTTP and OAuth support, configure that endpoint directly in a compatible client. [GitHub MCP binary setup](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md), [mcp-remote configuration](https://github.com/punkpeye/mcp-remote), [YouTrack MCP setup](https://www.jetbrains.com/help/youtrack/cloud/model-context-protocol-server.html)
+
 If you also want the pack to merge the disabled Figma and GBrain entries into T3, give the installer a T3 settings path relative to the selected home. Use the actual path for your T3 profile. The commands below show an example. Substitute the path for your profile.
 
 ```sh
@@ -93,7 +107,7 @@ If you also want the pack to merge the disabled Figma and GBrain entries into T3
 	./scripts/verify.sh --t3-settings .t3/userdata/settings.json
 ```
 
-Quit T3 before changing its settings file on the target Mac. Reopen it afterward and enable any approved services in Settings. The installer does not need your previous T3 profile, pairing data, or chat database. The GBrain entry uses a local stdio command and needs an approved adapter on the new Mac. If your deployment uses HTTP, configure its approved endpoint and authentication through T3 instead. [T3 MCP settings guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/tools.md)
+Quit T3 before changing its settings file on the target Mac. Reopen it afterward and enable any approved services in Settings. The installer does not need your previous T3 profile, pairing data, or chat database. The GBrain entry uses the installed stdio launcher. For a direct HTTP connection, configure the approved endpoint and authentication through T3 instead. [T3 MCP settings guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/tools.md)
 
 ## Add optional gstack skills
 

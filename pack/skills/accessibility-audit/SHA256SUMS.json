@@ -1,0 +1,11 @@
+{
+  "UPSTREAM.md": "1c599e4a84886f67f9ab1c60ec7d95a9289b17d3a948e5d8c227bdfcb082a1e3",
+  "PROVENANCE.json": "31f3f975a1c659427bfde3c28c2395aa41beb4eea21f3e84e108c26301c6a87d",
+  "LICENSE": "7957f4b291988f21be7cb75637d2efb6edd0369a95d3814cac7ef931f7f10b7c",
+  "README.md": "5d7c73e331b5b62fb8273bd5ec2e534a13446fb6cdcb35fae87d74fd95e0c211",
+  "SKILL.md": "e8877c28c970b6435f167005d149eefc65935ffbf20be668207fdcddea16f342",
+  "references/wcag-quick-reference.md": "4d70c669894200c64c9940dbec2ddf959173d7ad8d9dcb594206ea0c18d3cd8e",
+  "references/browser-axe.md": "5cbd3c62eb9191d2cb1c1eec01f9a9d65b1cc4cfab248809dc09924c4c56a644",
+  "references/aria-patterns.md": "de9cb4934e62903d7d1676b4d4166a43f47e742bdcfd247ca8364c697b779b63",
+  "references/audit-report-template.md": "0ed3d29c53a7f25ad2a72f5918181fd7f7e871d3253e3c66816baac425e09b87"
+}

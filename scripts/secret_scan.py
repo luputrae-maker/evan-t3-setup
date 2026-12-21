@@ -1,4 +1,6 @@
 import argparse
+import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -8,7 +10,14 @@ import sys
 
 
 REPO = Path(__file__).resolve().parents[1]
-MAX_BYTES = 3 * 1024 * 1024
+MAX_BYTES = 5_000_000
+PACK_MANIFEST = Path("pack/skills-manifest.json")
+RASTER_SIGNATURES = {
+    ".jpg": b"\xff\xd8\xff",
+    ".jpeg": b"\xff\xd8\xff",
+    ".png": b"\x89PNG\r\n\x1a\n",
+    ".webp": b"RIFF",
+}
 PRIVATE_NAMES = re.compile(
     r"(?i)^(?:\.env(?:\..*)?|auth\.json|\.claude\.json|.*credentials\.(?:json|ya?ml)|"
     r"setup-session-private\.json|usage-host-id|\.netrc|\.npmrc|id_(?:rsa|dsa|ecdsa|ed25519)|"
@@ -22,15 +31,15 @@ EMAIL = re.compile(r"(?i)(?<![\w@.+-])[\w.+-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}(?![\w@
 EXAMPLE_DOMAIN = re.compile(r"(?:^|\.)(?:example\.(?:com|net|org)|example|invalid|test)$")
 ASSIGNMENT = re.compile(
     r"""(?ix)
-    (?:^\s*(?:export\s+)?|[,\{]\s*|["'])
-    ["']?
+    (?:^\s*(?:export\s+)?|[,]\s*|(?<!\$)\{\s*)
+    (?P<quote>["']?)
     (?P<field>
         (?:[a-z0-9]+[_-])*
         (?:api[_-]?key|(?:access|refresh|oauth|auth|session|bot)[_-]?token|
            client[_-]?secret|private[_-]?key|pass(?:word|phrase)|secret|token|
            pairing[ _-]?(?:code|pin)|user[ _-]?id|account[ _-]?id)
     )
-    ["']?\s*[:=]\s*
+    (?P=quote)\s*(?P<separator>[:=])\s*
     (?:"(?P<double>[^"]*)"|'(?P<single>[^']*)'|(?P<bare>[^\s,;}]+))
     """
 )
@@ -62,15 +71,25 @@ def rules_for(line, literal_assignments=False):
         if pattern.search(line):
             yield label
     for match in EMAIL.finditer(line):
-        if not EXAMPLE_DOMAIN.search(match[0].rsplit("@", 1)[1].lower()):
+        mailbox, domain = match[0].rsplit("@", 1)
+        if mailbox == "git" and domain == "github.com" and line[match.end():].startswith(":"):
+            continue
+        if not EXAMPLE_DOMAIN.search(domain.lower()):
             yield "email address"
             break
     for match in ASSIGNMENT.finditer(line):
         value = match["bare"]
         if value is None:
             value = match["double"] if match["double"] is not None else match["single"]
+            if value in {"'", '"'} and line[match.end():].startswith("$"):
+                continue
         else:
             if not re.fullmatch(r"[\w./+!@%-]+", value):
+                continue
+            if match["separator"] == ":" and (
+                (match["quote"] and value == match["field"])
+                or (value == "string" and line[match.end():].lstrip().startswith(";"))
+            ):
                 continue
             if not (literal_assignments or match["field"].isupper() or re.search(r"\d", value)):
                 continue
@@ -91,6 +110,30 @@ def git(*args):
         ["git", "-C", str(REPO), *args], check=True, stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
     ).stdout
+
+
+def reviewed_assets(root, staged):
+    manifest_path = PACK_MANIFEST
+    if staged:
+        try:
+            manifest = git("show", f":{manifest_path}")
+        except subprocess.CalledProcessError:
+            return {}
+    else:
+        if (root / manifest_path.name).is_file():
+            manifest_path = Path(manifest_path.name)
+        candidate = root / manifest_path
+        if not candidate.is_file():
+            return {}
+        if candidate.resolve() != candidate:
+            raise ValueError("Asset manifest must be a regular file.")
+        manifest = candidate.read_bytes()
+    skills = json.loads(manifest)["exported"]
+    return {
+        manifest_path.parent / "skills" / name / asset: digest
+        for name, skill in skills.items()
+        for asset, digest in skill.get("assets", {}).items()
+    }
 
 
 def files(root, staged, explicit_root):
@@ -116,13 +159,13 @@ def files(root, staged, explicit_root):
         yield Path(os.fsdecode(path)), None
 
 
-def scan_file(root, path, index_entry):
+def scan_file(root, path, index_entry, assets):
     candidate = root / path
     if index_entry is None:
         if candidate.resolve() != candidate:
             return [(0, "symlink or symlinked parent")]
         if not candidate.exists():
-            return []
+            return [(0, "reviewed image is missing")] if path in assets else []
     if PRIVATE_NAMES.fullmatch(path.name) or any(part in PRIVATE_DIRS for part in path.parts[:-1]):
         return [(0, "credential, dependency, log, or state file")]
     if index_entry is not None:
@@ -139,6 +182,17 @@ def scan_file(root, path, index_entry):
         if info.st_size > MAX_BYTES:
             return [(0, "file exceeds scan size limit")]
         data = candidate.read_bytes()
+    if path in assets:
+        suffix = path.suffix.lower()
+        signature = RASTER_SIGNATURES.get(suffix)
+        if (
+            signature is None
+            or not data.startswith(signature)
+            or (suffix == ".webp" and data[8:12] != b"WEBP")
+            or hashlib.sha256(data).hexdigest() != assets[path]
+        ):
+            return [(0, "reviewed image signature or checksum mismatch")]
+        return []
     try:
         content = data.decode("utf-8")
     except UnicodeDecodeError:
@@ -164,21 +218,27 @@ def main():
         parser.error("scan root must be a directory")
     count = findings = 0
     try:
+        assets = reviewed_assets(root, args.staged)
+        unseen_assets = set(assets)
         for path, index_entry in files(root, args.staged, args.root is not None):
             count += 1
+            unseen_assets.discard(path)
             for label in rules_for(path.as_posix()):
                 print(f"<redacted path>: {label}", file=sys.stderr)
                 findings += 1
             try:
-                hits = scan_file(root, path, index_entry)
+                hits = scan_file(root, path, index_entry, assets)
             except (OSError, RuntimeError, subprocess.CalledProcessError):
                 hits = [(0, "file could not be scanned")]
             for number, label in hits:
                 location = f"{safe_name(path)}:{number}" if number else safe_name(path)
                 print(f"{location}: {label}", file=sys.stderr)
                 findings += 1
-    except (OSError, subprocess.CalledProcessError):
-        print("Secret scan could not enumerate files.", file=sys.stderr)
+        for path in sorted(unseen_assets):
+            print(f"{safe_name(path)}: reviewed image is missing", file=sys.stderr)
+            findings += 1
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError):
+        print("Secret scan could not read files or the reviewed asset manifest.", file=sys.stderr)
         return 2
     result = f"{findings} findings" if findings else "clean"
     print(f"Secret scan: {result} across {count} files.")

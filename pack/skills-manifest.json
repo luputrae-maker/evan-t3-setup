@@ -1,0 +1,990 @@
+{
+  "exported": {
+    "a11y-audit": {
+      "source": "~/.agents/skills"
+    },
+    "accessibility-audit": {
+      "source": "~/.agents/skills"
+    },
+    "agents-sdk": {
+      "source": "~/.agents/skills"
+    },
+    "anti-ai-slop": {
+      "source": "~/.agents/skills"
+    },
+    "antislop": {
+      "source": "~/.agents/skills"
+    },
+    "antislop-copywriting": {
+      "source": "~/.agents/skills"
+    },
+    "antislop-ui": {
+      "source": "~/.agents/skills"
+    },
+    "apple-design": {
+      "source": "~/.agents/skills"
+    },
+    "architect": {
+      "source": "~/.agents/skills"
+    },
+    "arena": {
+      "source": "~/.agents/skills"
+    },
+    "automate-me": {
+      "source": "~/.agents/skills"
+    },
+    "avoid-ai-design": {
+      "source": "~/.agents/skills"
+    },
+    "basin": {
+      "source": "~/.agents/skills"
+    },
+    "benchmark-checklist": {
+      "source": "~/.agents/skills"
+    },
+    "better-accessibility": {
+      "source": "~/.agents/skills"
+    },
+    "better-colors": {
+      "source": "~/.agents/skills"
+    },
+    "better-interface": {
+      "source": "~/.agents/skills"
+    },
+    "better-layout": {
+      "source": "~/.agents/skills"
+    },
+    "better-typography": {
+      "source": "~/.agents/skills"
+    },
+    "better-ui": {
+      "source": "~/.agents/skills"
+    },
+    "better-writing": {
+      "source": "~/.agents/skills"
+    },
+    "beui": {
+      "source": "~/.agents/skills"
+    },
+    "blast-radius": {
+      "source": "~/.agents/skills"
+    },
+    "brainstorming": {
+      "source": "~/.agents/skills"
+    },
+    "brand-design-references": {
+      "source": "~/.agents/skills"
+    },
+    "break-ui": {
+      "source": "~/.agents/skills"
+    },
+    "bro": {
+      "source": "~/.agents/skills"
+    },
+    "canvas-design": {
+      "source": "~/.agents/skills"
+    },
+    "cf-cli": {
+      "source": "~/.agents/skills"
+    },
+    "cloudflare": {
+      "source": "~/.agents/skills"
+    },
+    "cloudflare-email-service": {
+      "source": "~/.agents/skills"
+    },
+    "cloudflare-one": {
+      "source": "~/.agents/skills"
+    },
+    "cloudflare-one-migrations": {
+      "source": "~/.agents/skills"
+    },
+    "copywriting": {
+      "source": "~/.agents/skills"
+    },
+    "correct": {
+      "source": "~/.agents/skills"
+    },
+    "create-formal-verification-skill": {
+      "source": "~/.agents/skills"
+    },
+    "create-prd": {
+      "source": "~/.agents/skills"
+    },
+    "create-statusline": {
+      "source": "~/.codex/skills/.system"
+    },
+    "create-verification-skill": {
+      "source": "~/.agents/skills"
+    },
+    "design-taste-frontend": {
+      "source": "~/.agents/skills",
+      "assets": {
+        "assets/components/fx-photo/meeting-room.jpg": "61aa0dfb09de1095e45e3cf608d3064042593d9d0f7773076e058aa16871b14c",
+        "assets/layout/img/photo-1068.jpg": "2600bcaff4673321d627b3a702a4a586a408107b94a6d78ffb65285acbfd8a03",
+        "assets/layout/img/photo-1081.jpg": "7603d0aaa26227916952d2b0a0d02849713f876d9b08eb4e92b650d01f5c1f56",
+        "assets/layout/img/photo-465.jpg": "c741bcb153013ac9b498fd62cdcca14466368dfea4449643f808f383616903cf",
+        "assets/layout/img/photo-559.jpg": "65a6db3ebd3e4e8b52b7cf3471f5e3a689d260d360aa5e3cfd0f8b420f2347d3",
+        "assets/layout/img/photo-855.jpg": "067c3195290cd4c1c1f284e96bbf39bb126e4e75821509d7e4d1f53faa1ee090",
+        "assets/layout/img/photo-887.jpg": "58a5470c40f17b798018a3c07ae2a4050df9b9e54249c5d07af8805a3472af82",
+        "assets/layout/img/photo-949.jpg": "f3c612b849eeff278fc3717d12e79fbb9de025ae75dbb5702268ff2e9f396c93",
+        "assets/layout/img/photo-954.jpg": "76a8e63e63c93b47d1d83e1df286351861a6e8fee652bfe250dfbe8781571325",
+        "assets/layout/img/photo-beans-hand.jpg": "6028a2bb9635d9e8c79bf50307bd371d426169db06d610546fc391dc45899d11",
+        "assets/layout/img/photo-c166.jpg": "70d994d70df94bae0be0ebd3828cf87720298c638fae6e53cbe92c1f2233eab5",
+        "assets/layout/img/photo-c400.jpg": "48e57db8315ce7276db26c59a0c865d92bc9e320de706bbeaa47c8b9e1378900",
+        "assets/layout/img/photo-c7.jpg": "5ce5bb8fe382a7ab493a1607fb5fd4b4ccd3c13b493222037b93d464ff6972e4",
+        "assets/layout/img/photo-c70.jpg": "8959bec538aa0d3d19df39f5e3e735a9f9526619d88f64906cb71d1791320cb9",
+        "assets/layout/img/photo-c8.jpg": "ec33eb24e405598d8d1a02cf882709bb35271543a96c72eacb59fbccb9bb9a79",
+        "assets/layout/img/photo-c823.jpg": "475588bceadaae4c855fd36183db57bd566fd9314d645efc877c4879f7b7e62a",
+        "assets/layout/img/photo-c96.jpg": "0c01379e9421cf99a4ba8f8e81f0a9036b03d0244367296df9e3ddfb4c3a36b9",
+        "assets/layout/img/photo-d534.jpg": "016ca1da30813f962fdc387623d5016b47e119ddcd3a98594981e37ef91b9467",
+        "assets/layout/img/photo-d540.jpg": "f964f8d2ca6ad5f66ea69d6bc5874e9986f03d9fd4b5280438d166fa9b47e304",
+        "assets/layout/img/photo-d88.jpg": "b6bdc7e7dec0187494d3e5e7d0f159ff977ed191002505f07274c74b4656d15c",
+        "assets/layout/img/photo-m61660576.jpg": "6f1ec92a3ecf417708335dc957903ee00ca5c653e8a2449c9e88c8bd3cfcec51",
+        "assets/layout/img/photo-m61757972.jpg": "c82684b535cd15c0cf8ec31da2e569ccb1af2450a51c9fdc8280c3752e8f2c77",
+        "assets/moments/_demo/photo-1049-tall.jpg": "f11a747d4615da2eb261b483b3dbed8212b8d69f0ebc3ddaf488a8ce7f631507",
+        "assets/moments/_demo/photo-1049.jpg": "ec7f0d8213571c1907f07c8752a9e49fb6aa734dc391e810c7ef95d71500bde2",
+        "assets/moments/_demo/photo-1081.jpg": "c8a759134c3fa70c6a103bfd7a85cec2ad99b35a1054c055113a5871af380784",
+        "assets/moments/_demo/photo-640.jpg": "009250130a5873102abec5b0e65c1c8d4519895af4eca4d1ec4ff2e1f573a2ba",
+        "assets/moments/_demo/photo-702-tall.jpg": "988ff521250874b901a88160f5e553adc4f156ddcec75772047f90f23597cf6f",
+        "assets/moments/_demo/photo-702.jpg": "6eb571a8755c04ea979834ec09a8a020f1a3252e683f575383b8df9276b65bba",
+        "assets/moments/_demo/photo-855.jpg": "d8a56e0944567f4c5e3b49c8041544b62092d74563f75e15e3a7b152fe99ba55",
+        "assets/moments/_demo/photo-887.jpg": "b24eb0c7c3260b6689638472c03819e089a8165b22d0b44f89995e23038d22ac",
+        "assets/objects/photo-kit/photos/concrete.jpg": "673818207d3b7b2ffccf99247d6011f8429b4963bcc928e9bbe7cb76a3728244",
+        "assets/objects/photo-kit/photos/lamp.jpg": "b6bdc7e7dec0187494d3e5e7d0f159ff977ed191002505f07274c74b4656d15c",
+        "assets/objects/photo-kit/photos/platform.jpg": "5ac764e9a51b9f0c5d0e9c1eca74b301e4831fdf69701f69708d5b424fb176d7",
+        "assets/objects/photo-kit/photos/room.jpg": "61aa0dfb09de1095e45e3cf608d3064042593d9d0f7773076e058aa16871b14c",
+        "assets/objects/print-cards/fallback-dark.png": "12fd3a15d7f9fb255a90e5dd76edaeb271285e91afe80a07e300481c8015df96",
+        "assets/objects/print-cards/fallback-render-dark.png": "083b5f398c61d43313bfcc0003a10a532be3879c7a587b58cbf5d625ffe3ce1b",
+        "assets/objects/print-cards/fallback-render.png": "50ad30d41a7bb97e98a7c6c93d035b75cf3e3fa7487542716fa3a0cd07266ab0",
+        "assets/objects/print-cards/fallback.png": "f3b3925e0ede5972f26a4469f828a16fce192a11f44a260eaead4d86752f44a6",
+        "assets/objects/print-cup/fallback-dark.png": "5152c458f50b2535a0e875576f1bae6763f9f6798fe2ecd82b094980b915c738",
+        "assets/objects/print-cup/fallback-render-dark.png": "b9ce75a6b21d2d67fbb6e2cfbe02c1ac3f59e791240ad90b47700ee7c651a4cb",
+        "assets/objects/print-cup/fallback-render.png": "fb9b8560b664fd832aa0e10145e5e8579d506f711322fb4b73f064de67de3351",
+        "assets/objects/print-cup/fallback.png": "99cdd0c933f0c2840378012e72d96488e736280aca62ef3a0c4ed6439edfac4e",
+        "assets/objects/print-globe/fallback-dark.png": "6bb9ed72a7e0895feb6284ebd1c3dbeab6689da8b136b2aea29a90b349fd8be2",
+        "assets/objects/print-globe/fallback-render-dark.png": "52a64978b3c8a0c4591fea80c722f39d729ddf95046660ca01619a877351ceeb",
+        "assets/objects/print-globe/fallback-render-sea-dark.png": "99a2346bc6aaf607a5328e52b0a5cd73a0439c3d2d145e1d88905a375c11a16f",
+        "assets/objects/print-globe/fallback-render-sea.png": "7244b3501308cd3e3e0058c56ae6b9c2c0735a9071d3e164d7abd40f4990defe",
+        "assets/objects/print-globe/fallback-render.png": "8016808db4b668c47637eb7a94f97e13be13d282e8dcbabcd644d35f832524ec",
+        "assets/objects/print-globe/fallback-sea-dark.png": "a11a1aa23ef734da49e1ba17269e70dc9967f13c862f96b3fc655d4c2ca0cfc3",
+        "assets/objects/print-globe/fallback-sea.png": "d34b6ef5b5dc88794d1d22724519f1e6736e9e957b4f71153cf9a8707ff4a7f1",
+        "assets/objects/print-globe/fallback.png": "f2ca31b80bc434e03c2f5c6c12c90395640479adc0f29814aa666a137e4f16bd",
+        "assets/objects/print-lamp/fallback-dark.png": "babc662fb30ced0248b17b359a185ad7248e1c76bbbcbcc622a7b14c4d2302b9",
+        "assets/objects/print-lamp/fallback-render-dark.png": "f8cbd17220e71dddf9b835c767d72a4457767d1e62088b664e33c63f0b235b81",
+        "assets/objects/print-lamp/fallback-render.png": "310e1d74c38176f0dd6ac462b9f320a515b2ace3bd0a95da0f73d71351f560c0",
+        "assets/objects/print-lamp/fallback.png": "ec1e3bc5bcb2011d7d5f2a83f81fc2d25a697e191a92305b8346e1529ebbb423",
+        "assets/objects/print-wheel/fallback-dark.png": "343faf63aee7a24c3d129f8fae6a50e5d8311eae858234758ad567cbd244f71d",
+        "assets/objects/print-wheel/fallback-render-dark.png": "67f516c8e34ffbcf44a90436811e922edc0ca860a90ecf887f7ed6b317733895",
+        "assets/objects/print-wheel/fallback-render.png": "96e7ed42394af4fb693ffe099f8144529ad72844748ea1f8317d48b82f2bdffa",
+        "assets/objects/print-wheel/fallback.png": "e24fd00d932b708119d4612119c1ee6f169a0961f6b9a508d250fab4917076c5",
+        "assets/objects/product-render/specs/city-bike.fallback-dark.png": "738624e3ae5e3b88ea2def6be848a45fb62f25cae8f4080229cd726f7b3e923a",
+        "assets/objects/product-render/specs/city-bike.fallback-render-dark.png": "dd12cb9aa3a21534771dcaba5862af391aac8444294a00e5e553682edfbaf8c7",
+        "assets/objects/product-render/specs/city-bike.fallback-render.png": "ac7b561f8fa2b228a9b6dbe347a8c3bfe60032bc84e8bef822960df8b29c403e",
+        "assets/objects/product-render/specs/city-bike.fallback.png": "91f0f92d9952e19532e64b1cee747523b3acf55eca51d865eec8a1852eccb8e7",
+        "assets/objects/product-render/specs/desk-lamp.fallback-dark.png": "e7a65f52b4e8f480e2fd48f90d2c2ce3e2b6340a24948d690af115ffd4cd73a1",
+        "assets/objects/product-render/specs/desk-lamp.fallback-render-dark.png": "30cd74e5cfe53456291887cbbc3e225530deccaa328ee425493dbe6d49e1afce",
+        "assets/objects/product-render/specs/desk-lamp.fallback-render.png": "531f61a2d89d28aaabd4fcbac44378f3b4b37c78220ab94624951ff42d815600",
+        "assets/objects/product-render/specs/desk-lamp.fallback.png": "feda63b34cc22fe159b63eff53e1aea812828dcee08070372fb6521001c078ba",
+        "assets/objects/product-render/specs/robot-arm.fallback-dark.png": "205d78db06bb7cc4e6b5eb7d636f8d45cbcdd2f9522ed6e978096cff0b3cb839",
+        "assets/objects/product-render/specs/robot-arm.fallback-render-dark.png": "3ab70bfaf32b3e878db325b8364b2140525f1b3b6003e838e18920a73546ac6b",
+        "assets/objects/product-render/specs/robot-arm.fallback-render.png": "33e0b28d4b22e6a8ccebb70b8d5cd6e88ce8d1dce2d4f0bd6e6b24220f6bfc13",
+        "assets/objects/product-render/specs/robot-arm.fallback.png": "1a3eb9f8ac827b4334e61c556e3d63a285642359aab134024b24cf825aba895e",
+        "assets/objects/product-turntable/fallback-camera-dark.png": "b5dabc54fc94b38fad72764ed332dab62d86f7a4da386b2b1dea79add0f29f40",
+        "assets/objects/product-turntable/fallback-camera-light.png": "55e7bd43afac4322d97f7ed7de7f2635d4bf710a3ea37efac2092a76133d69d1",
+        "assets/objects/product-turntable/fallback-chair-dark.png": "24690ef0bf01bdb1c66d704700637034fd3b408de78b858aec1a3e926c97bcf5",
+        "assets/objects/product-turntable/fallback-chair-light.png": "1a159a5f612523acf76729bc1f142342c9bd2a5dea2c07bb5c29bc194e3444fb",
+        "assets/objects/product-turntable/fallback-cup-dark.png": "8dd414956e718bff22954a568688c8f8f34d44ab94a4b967966ac3b7dde29317",
+        "assets/objects/product-turntable/fallback-cup-light.png": "254cc789c91ddc3232f92d22a5df2b59c641c66a0e9c369daf7ca591acafa89f",
+        "assets/objects/product-turntable/fallback-speaker-dark.png": "7e29333d1207e7f71abb8a42adbcb914afef7a9c46a4cdc8c5ebe36c9a09f8c3",
+        "assets/objects/product-turntable/fallback-speaker-light.png": "6d620d9356e1df05957e5fb439d08cd06882e2839e545c01f7bdcb30219fc4bd",
+        "assets/photos/img/m108358720-1200.webp": "c59430de2539023213db1253c34e4f6e52b2fcb088f18d5e9caf1e35afd2d3af",
+        "assets/photos/img/m108358720-2400.webp": "b1056ae86a7f60a86b03bd27d96437c5997344f01df6c3fcd5a5ea0f020184f7",
+        "assets/photos/img/m111881197-1200.webp": "bbae9dbffaf506064cb56e4deca4ed2852ed6cb36854294271bd8b012c0e1719",
+        "assets/photos/img/m111881197-2400.webp": "dc0264a7e7fc3d81228ba93a5da58e69048d1d692506091ed5c8130b575e1508",
+        "assets/photos/img/m11317510-1200.webp": "770e5e8f895826c4ee7d23cc94be4c2ffd6fe1f879e4fdb7a03784d1ed4fa376",
+        "assets/photos/img/m11317510-2400.webp": "767d694051d6f4ab3d5711b3207659630342f3a182c3ebd7a46e4679b77c9268",
+        "assets/photos/img/m113462760-1200.webp": "5646ba4530af07677f2ed426556cc47c195ed0e0b319f6be59bbee710588d459",
+        "assets/photos/img/m113462760-1800.webp": "30e6431da9cd457c7cb132fa6aa2f695374cb412dc8a5ca174beb358a2529839",
+        "assets/photos/img/m113462760-2400.webp": "952febd10514948046083fffb4271f8a8b2d09c66e55b22d9d99f830cf4ca91b",
+        "assets/photos/img/m117663639-1200.webp": "ffee400b921f4abac2f410b753d88c4919911586c3b0ca4451b7ff086e709e94",
+        "assets/photos/img/m117663639-2400.webp": "173d0df011d2eab0dd02df7836a0f4fb2156b2417bc93ef1c2073239be8fce93",
+        "assets/photos/img/m130857602-1200.webp": "5d5fbfeb52d2985ccfbf680187dabb8c525d3f8baa8db3cb34b3b92d9ed5668f",
+        "assets/photos/img/m130857602-1800.webp": "614407524e9e33f78827586d4c2ff28640a3d12550bd09f8056456332beba6b0",
+        "assets/photos/img/m130857602-2400.webp": "0b7d1515c20ac48df818d02eb96c8b4963033d46690d9c6d1e4d6c729f9f66bf",
+        "assets/photos/img/m138226685-1200.webp": "54331d3f96541ab8d79f0378176f3d0b11b5b8b273d34377d8185163760c038b",
+        "assets/photos/img/m138226685-1800.webp": "2aab7bac7cdbf1b93afe8214d81a7fba3c917e794a560c3fd414b4bbb6f611f5",
+        "assets/photos/img/m138226685-2400.webp": "39a251c92e8426c2e165622aacddd11c0af21d3d2fe60e6d3da773130796401f",
+        "assets/photos/img/m138226686-1200.webp": "be985b73b1cb39fcaa04ad09d07cca883d04249570a091887ae42c9c70b8528f",
+        "assets/photos/img/m138226686-1800.webp": "7ef2d6bf2f3000b890ea874f31a49d89edd41bf7b5eadf4be043c23193118fa8",
+        "assets/photos/img/m138226686-2400.webp": "dcf1c6bdb559cd3a7b98f29adf9e241d11068e284c9146ac9b65b4a1ef616c17",
+        "assets/photos/img/m138547195-1200.webp": "276fc688bc4015a83110c32219ecd6ec9c2c897039519fd32090f09122f37732",
+        "assets/photos/img/m138547195-2400.webp": "748e01223c01ff149026e9e94b3b9732231dd9ab92c9d7a08533a969694d10fe",
+        "assets/photos/img/m147143894-1200.webp": "8c2c43e7cccb9e3580c716a0e551fac3165805f460dac441e74c8c0fdd5edde0",
+        "assets/photos/img/m147143894-1800.webp": "1e93ee38a508b64bbc2c0bf4b1964244cd277bdcc5482c008f082e650748c090",
+        "assets/photos/img/m147143894-2400.webp": "10e8f7a76408ec34ff991401870ecb603934f00653efc4f87d39a57285c72d90",
+        "assets/photos/img/m147143898-1200.webp": "5fc7222ede4c4253f2ee7fe54b79deac234ef5191d3e487cc59bec740dbd1de6",
+        "assets/photos/img/m147143898-2400.webp": "cc4b20181e54c53489e9950c06979c95d919f191fcdc391f748692c0d8bb7f21",
+        "assets/photos/img/m155271467-1200.webp": "679c176d97fe7a58d803825a3396899c96b6cda4f18f258d13f30c691c7bbc80",
+        "assets/photos/img/m155271467-2400.webp": "3fe6c312c25ca8702483776f80e0dad0aa6a73c254fac36dba95c8b83e6d578e",
+        "assets/photos/img/m162973523-1200.webp": "8d8c63c23c782c2101312b95c62564d4b5c6703fa8999b444f793a7edd0e59d9",
+        "assets/photos/img/m162973523-2400.webp": "6bd56d4abbea64ff8220f91ed489bdf864f74d5131670bd5c82500c8758e3db9",
+        "assets/photos/img/m164989354-1200.webp": "7cc9b766a1fda9034a86174e498d7424478d20d2e327f8b35b73c15b6ee5a9c9",
+        "assets/photos/img/m164989354-2400.webp": "7590b3ff12b986c69370a6c74fc1ac639c644e4a4458fdd9120b227d785db305",
+        "assets/photos/img/m175976897-1200.webp": "f13d7955d1d995c54d76caa11d2febf31053792b2d390182cd3bcb1da4513bbf",
+        "assets/photos/img/m175976897-2400.webp": "9d1c5238734ad00456ec174f46188aba9de3ea359a582229c2eb36634521fa03",
+        "assets/photos/img/m179564041-1200.webp": "52a4c07e98aed2c5f51488f99a01c10c6b6b2d1999eb30ecb54c0da8328ab4f5",
+        "assets/photos/img/m179564041-1800.webp": "cceaffed98b645f5b39ac6ac48c80cf69db87b4dbe0811627c0022007f46eed6",
+        "assets/photos/img/m179564041-2400.webp": "4cb2e602dc24a7697d0d4990cb7c835a4a6ac5fe64a84f8b5633ec3fcd0b302c",
+        "assets/photos/img/m183016636-1200.webp": "7cafdab78b6596ca1d6d8247270547f1c5d5799ca441572416d1a4b7747f936b",
+        "assets/photos/img/m183016636-2400.webp": "6da9bb49c06c15b999516abc22bc1a80825cc69897cbe3a9d982ee64fe90fcfc",
+        "assets/photos/img/m187311853-1200.webp": "c53dc54e345f2171f4dc7b87c04941d7cee48f3e9d45053e797e48daa45df0e2",
+        "assets/photos/img/m187311853-2400.webp": "fc08db0206e7a5c4ff95503ef88cca967a17b4d0c07b6a95502604b6ae44d56e",
+        "assets/photos/img/m19113721-1200.webp": "ad10b7c0184be595d9cd1eb9b062bba8aff27d58f35792d7203d3319c5012b43",
+        "assets/photos/img/m19113721-1800.webp": "1cb9f5b48b2969544c766aeaa6f6062131d82d63ffdcb221238694dbdaee2505",
+        "assets/photos/img/m19113721-2400.webp": "f34144471677ac8fa54c23c21f11913c4105dd8b455e3041ab9291a4c0ba2c12",
+        "assets/photos/img/m19113729-1200.webp": "c9d4449fa00c1a7e301cdde29b2ffcad0c05dd583ec3571af05022d38a8bcdba",
+        "assets/photos/img/m19113729-2400.webp": "265c6aa473a69b7bb62fcb637c8d8e202351ecbc8d359833874b0cdbec9af770",
+        "assets/photos/img/m21913761-1200.webp": "b00f24e01cf651c3f78c97b8adc3d8241a0604909755e3e939f9fae1daa45e2d",
+        "assets/photos/img/m21913761-2400.webp": "b1343f887ce212a310c6981f09f6d8f3675dfa677ed740710664b28169411f37",
+        "assets/photos/img/m28989985-1200.webp": "3d90f6844bf594bbe04969244e5cbe0f17ac736fa4e222c203d12dcabea0b7e5",
+        "assets/photos/img/m28989985-2400.webp": "8d9b8abbcee2c3ee9b03868861ac6c0066ec4e78e3065f86c3ed5c1fe1ed3aa5",
+        "assets/photos/img/m33603558-1200.webp": "4f7f6fd937d3b9ab8610248ebc6f6e12eb6db8ee4bb426105c1ae9428079dc1a",
+        "assets/photos/img/m33603558-2400.webp": "1ab4dd3b2d284ce2f9bbc6c9ef824f46f7de91070f48da132fcf999078801112",
+        "assets/photos/img/m33603672-1200.webp": "f294116db467b29f8859b26f84080986dad4d09dff7207853399de9d0cf2b9ac",
+        "assets/photos/img/m33603672-1800.webp": "0a9cb4d8959e709e5ea31593d1b05c3bd82f3ef5cc2c46027f59703f27d7f4f4",
+        "assets/photos/img/m33603672-2400.webp": "66bdd7dc231c49060c25a8b88d4488c77a2d7a5f2b02a07335c3425e365cf4f7",
+        "assets/photos/img/m37164269-1200.webp": "8a5d25aaddf584799e9a00d9e2744f403c90ca09415a02fe90b7612711b3244e",
+        "assets/photos/img/m37164269-2400.webp": "808eea3896b3d7ddfa470ca25b3b9b44c42013a71b94598046aff68f31bc4ec0",
+        "assets/photos/img/m40088587-1200.webp": "56545ef0b67316113fbc0195db45a69676f5dfa105dc04ae96b7821a2a8ce39c",
+        "assets/photos/img/m40088587-1600.webp": "91b1007a1f8d8c1bb776376e93a69f8d78c197572c6239eef194cd8b929e680f",
+        "assets/photos/img/m41582884-1200.webp": "cf03d64d0b1cc444ae12201eae91938b289f540c933efd9b551065e38a644e6a",
+        "assets/photos/img/m41582884-2400.webp": "a3db3f58b6e658fb46f631fb49310a1c6a285cfa9db097f7988fbd8aff4ffd7a",
+        "assets/photos/img/m44931831-1200.webp": "97abed201d66f7fdc8d732c4a1eeac50d73122d5ff27a3a1367b3ccc268ec3e7",
+        "assets/photos/img/m44931831-2400.webp": "a52a5ad4dd61aee01f0d311a6b60460cec26511d42633a4572ddd08575fe2573",
+        "assets/photos/img/m94781083-1200.webp": "c3cb836db5ea03317537f0d968ff3eb670668ea2e1ce101d69b7e88ba4b6c334",
+        "assets/photos/img/m94781083-2400.webp": "195a018a52c0ddae5efa540c87afcb185547422710ee076ec8be343e87abfac1",
+        "assets/scenes/_demo/cards.png": "a75b406e3cbe5b66fa0351dc7083365ea67563eeaec4cd068a2fe653f2b78a6a",
+        "assets/scenes/_demo/concrete.jpg": "673818207d3b7b2ffccf99247d6011f8429b4963bcc928e9bbe7cb76a3728244",
+        "assets/scenes/_demo/globe.png": "c2a5c9845995a0e5c9799f49b95b707d6a58d01c81afea6c02813b0d32a76094",
+        "assets/scenes/_demo/photo-507.jpg": "7e3f4488dd4fd1dcce7466f2a32df66a9faf4f1eb742de9654927cde0585b17f",
+        "assets/scenes/_demo/photo-809.jpg": "dc3021e9c8b8ada39525fbce909d9f639df7a351e1c76d6aeff2203c5619b429",
+        "assets/scenes/_demo/photo-c391.jpg": "a25e53eb38148c034683bfb8ebb9df903fea674a421ac9869073d5b5bb058d31",
+        "assets/scenes/_demo/photo-c393.jpg": "3768e9b4ba14dba3f992bcbd35ce6108f8cac14dc3b89f2db408d7f55791c05b"
+      },
+      "asset_source": "Bundled taste-skill demo photography and fallback renders. Photo source and license references remain in the skill."
+    },
+    "dispatching-parallel-agents": {
+      "source": "~/.agents/skills"
+    },
+    "doc-coauthoring": {
+      "source": "~/.agents/skills"
+    },
+    "durable-objects": {
+      "source": "~/.agents/skills"
+    },
+    "eas-app-stores": {
+      "source": "~/.agents/skills"
+    },
+    "eas-workflows": {
+      "source": "~/.agents/skills"
+    },
+    "emil-design-eng": {
+      "source": "~/.agents/skills"
+    },
+    "evan-design": {
+      "source": "~/.agents/skills"
+    },
+    "evan-quality-bar": {
+      "source": "~/.agents/skills"
+    },
+    "executing-plans": {
+      "source": "~/.agents/skills"
+    },
+    "expo-animation": {
+      "source": "~/.agents/skills"
+    },
+    "expo-data-fetching": {
+      "source": "~/.agents/skills"
+    },
+    "expo-design-system": {
+      "source": "~/.agents/skills"
+    },
+    "expo-dev-client": {
+      "source": "~/.agents/skills"
+    },
+    "expo-native-ui": {
+      "source": "~/.agents/skills"
+    },
+    "expo-overview": {
+      "source": "~/.agents/skills"
+    },
+    "expo-project-structure": {
+      "source": "~/.agents/skills"
+    },
+    "expo-router": {
+      "source": "~/.agents/skills"
+    },
+    "expo-ui": {
+      "source": "~/.agents/skills"
+    },
+    "expo-upgrade": {
+      "source": "~/.agents/skills"
+    },
+    "figma-code-connect": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-code-workflows": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-create-new-file": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-design-to-code": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-generate-design": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-generate-diagram": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-generate-library": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-generative-plugins": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-implement-motion": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-shaders": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-spec": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-swiftui": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-use": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-use-figjam": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-use-motion": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figma-use-slides": {
+      "source": "~/.agents/integration-skills (Figma)"
+    },
+    "figure-it-out": {
+      "source": "~/.agents/skills"
+    },
+    "find-animation-opportunities": {
+      "source": "~/.agents/skills"
+    },
+    "finishing-a-development-branch": {
+      "source": "~/.agents/skills"
+    },
+    "fix-layout-shift": {
+      "source": "~/.agents/skills"
+    },
+    "frontend-design": {
+      "source": "~/.agents/skills"
+    },
+    "gateway-workers": {
+      "source": "~/.agents/skills"
+    },
+    "gh-address-comments": {
+      "source": "~/.agents/skills"
+    },
+    "gh-fix-ci": {
+      "source": "~/.agents/skills"
+    },
+    "hallmark": {
+      "source": "~/.agents/skills",
+      "assets": {
+        "references/themes/almanac.jpg": "b27632cfb47f4d1f35c2c1c0a2007fba4b8a654ae323dac7f25994197faca618",
+        "references/themes/arcade.jpg": "1804d07bf72bbcdbbfd2bc722615d0b3f9d9b2d38a77dee3ee57713ffd6cd9f7",
+        "references/themes/atelier.jpg": "a169a9c54f454b58de164299f5a5bef312b7a0fd04eff9563fbc1b85bed4a451",
+        "references/themes/bloom.jpg": "9262f67d420e94536bb0f77f6e6a8f5bc36bf64b8ba156f4735b54ebec9be35e",
+        "references/themes/blueprint.jpg": "7cb1537c77e53d8efbb855e8f387d21997d66eb572b350fef5f9074886fdf016",
+        "references/themes/broadside.jpg": "572447f504e05d9a2fc98beb7c2a293584774687a9e7a794493b19e3032ed944",
+        "references/themes/brutal.jpg": "eeb19718f39abe1b7467c8b2bdeacd8412837cd67f3b8e8d930a67435633128f",
+        "references/themes/carnival.jpg": "ef456c78d95309cc33c44e1e0c7b2666d7a3d2ec73bc9f6788c09e0d07d5b897",
+        "references/themes/cobalt.jpg": "4e9370c53f3d988f7fa04bd3da715428c765cb9e2576c5ba7619c20b5da4a3dd",
+        "references/themes/console.jpg": "fa0042068c897069b03359fcdbb800d6e1ec6530ce4f7f30240c70c85b891866",
+        "references/themes/coral.jpg": "ee9570a79bd77e671c68b900d02ab2a9c763c592dc3ce0dedb3e9e7c9ed309c2",
+        "references/themes/darkroom.jpg": "55a8bff183ffc28b5cdf0788676f68dfd087cac45d1ea0bd484b8cb9dd81d64c",
+        "references/themes/dose.jpg": "b0407f674de7d740e0866e5b5c6ddf036a9ceb742c3f78c2cdf5e22a0f32f57a",
+        "references/themes/dusk.jpg": "98b0ebb26a0e2eeca5b770f2793c6aad6e73d0af5499bd256b7f016994d6b270",
+        "references/themes/editorial.jpg": "8babe1cb327ca5b66ab1a50b9058cc31f48b2d204d22c96056a91ce8aebd4f12",
+        "references/themes/formwork.jpg": "0585252b40cf7c39e55ee8ae37237921f6bf15043d87fa507fd9187114847e2e",
+        "references/themes/furrow.jpg": "ac2d33d77ab80b04f5ab30119a40887cf110f69f5b392ace5c279dbf3de16172",
+        "references/themes/garden.jpg": "69b80bc43618418340487e267b090107da791eae8023623114162bb57e52b11e",
+        "references/themes/grid.jpg": "ec43ac8730065ff16ab3d2b0f1756a47ee6585fcbe736b754a6a3448bddd10c0",
+        "references/themes/halftone.jpg": "75735dd246d22512a01e9cdf1ae4950b048a876abba8f45e92e6289c4548c52c",
+        "references/themes/hedgerow.jpg": "bcbb6015dfc52117e03dce4ab6b092967adb528952795222e7a84e5126cb79c4",
+        "references/themes/hum.jpg": "b963921869d6401f0f8f7a8c2243057174b16f9c2ff88c2ac8b04a92d8c69068",
+        "references/themes/ink.jpg": "c0b9995bf79b53f270a82a7202697172e363bc9b7fd346465c5edb824954732c",
+        "references/themes/kiln.jpg": "e3b21e13a63a7c71fb598f7a8db27cfda2afd8d25989bea350c507f0916ca288",
+        "references/themes/loom.jpg": "bd16100fa4ae1aad3af384297792b7a7fa6afd4ae2fa4d2122d47de31427484b",
+        "references/themes/lumen.jpg": "23f2cc8c8799b7124bd16e3b0cf322bac0e8a7416ac1f2456fb033f1424477eb",
+        "references/themes/manifesto.jpg": "850faaa59bc3e49c0caa749bd0fca2da8f1a6d676e65826ab40ddfd42889c2bc",
+        "references/themes/midnight.jpg": "6bf9a8e40e7afaebfc43e8b64e73bc490fb377384ebb183f7bc8ba19eabfc7c7",
+        "references/themes/newsprint.jpg": "a2af90b425520d2a479e253672938e5c7534e6b7da8f6d9193d54fc4ee303c1f",
+        "references/themes/overprint.jpg": "90af1be0af4a2e3ec5a0fb69b08357a4bae66454f4476132b088240480669bdc",
+        "references/themes/pasteup.jpg": "7b0f4e2746269cd092d0e40557c26ba8fd435cbd854c32ed192aea38704748da",
+        "references/themes/piste.jpg": "d1261463f6ab80afacea34e8cdfe68001564d0332da1f0d81a0e425341dbe6f9",
+        "references/themes/refract.jpg": "42607a0d62cead623a5fddde4ae2aa78d4dac9acafa15d1212605e46bbf188cf",
+        "references/themes/ribbon.jpg": "c33f504ea49e8f5931029ac5a7e45a3214f2ead4c19b6e7836c4e9309aa3152b",
+        "references/themes/rim.jpg": "5cae0682903d67dfd713662cafd6036f643eb3982474fbfaee4cbc1ac3d6cd26",
+        "references/themes/riso.jpg": "6dad635b107914bc0a0240c9dcb59d902273f3cf8e12e23b24516706798665e2",
+        "references/themes/solstice.jpg": "c10f959021ef6876dfdff07765bc63048c4314bbdf5f21ce66fcd2d72f889085",
+        "references/themes/specimen.jpg": "48fa8cc3cfc2e3e21dfe6b17f9327cd14d04a1493fd54b34c8b46ae0ce9d6e14",
+        "references/themes/spore.jpg": "b8f3abcc363218f414f5a30a3883dc0efa6267d98125edc19f6a3fa92345c461",
+        "references/themes/sport.jpg": "59dff63c05e8e25f52f5df6a22ee9032836d6e8e2ef9c9b3f447f9db69588587",
+        "references/themes/squeeze.jpg": "790d2ecf5d67223db2a716e1e5fd70d983b8ba8f3970480e01ad3c4c7e8bbc6e",
+        "references/themes/sticker.jpg": "11e6e7fefdee9cf02e5b5b3dddc01b6cbd951ca5daf26cad6f1d1154d746b48e",
+        "references/themes/studio.jpg": "e1b4975c847c495d824e06826f7d1c53466b546e71e78c6b9df0ff9e8e8eff34",
+        "references/themes/terminal.jpg": "086fe2e4fb7e24d65277d70732c01efc7d737c50dd22175fca09acd775d470bc",
+        "references/themes/terrazzo.jpg": "34178d46a5320e9740b14b64f13ea3a46448f6ba0cc2acdb8907d2c5d2a9cf89",
+        "references/themes/ultraviolet.jpg": "2a41904a7ef61f68068cb17bcd1b9ed18aa748d3ab135625c7bc613bdc725ffd",
+        "references/themes/vantage.jpg": "8f5655553a100de6fcf10c84f83306e32737131c8f7482ddf75c9ea62e8d635e",
+        "references/themes/vellum.jpg": "97cf20eefe727d6cccedc485bd14010543ecc3ad9ee9d857f63c39b3eb02ae9c",
+        "references/themes/wayfind.jpg": "6930727ecf9a032d6f75f684a7921e67d4e9eab0b176f2a96e4645ccf2773f2e",
+        "references/themes/werkstatt.jpg": "75d7e171cded12e18a411844a8605b030e1910b096e69fa19e24cf54c607dbd0"
+      },
+      "asset_source": "Bundled Hallmark theme previews in references/themes."
+    },
+    "how": {
+      "source": "~/.agents/skills"
+    },
+    "imagegen": {
+      "source": "~/.codex/skills/.system",
+      "assets": {
+        "assets/imagegen.png": "53582c7227a5243e246016f26ff70b296165f479ba4370f4227a806256c4afbe"
+      },
+      "asset_source": "Bundled Codex system skill icon."
+    },
+    "impeccable": {
+      "source": "~/.agents/skills"
+    },
+    "improve-animations": {
+      "source": "~/.agents/skills"
+    },
+    "in-your-own-words": {
+      "source": "~/.agents/skills"
+    },
+    "intended-vs-implemented": {
+      "source": "~/.agents/skills"
+    },
+    "interface-design": {
+      "source": "~/.agents/skills"
+    },
+    "interface-review": {
+      "source": "~/.agents/skills"
+    },
+    "interrogate": {
+      "source": "~/.agents/skills"
+    },
+    "interview-script": {
+      "source": "~/.agents/skills"
+    },
+    "k2": {
+      "source": "~/.agents/skills"
+    },
+    "ketchup": {
+      "source": "~/.agents/skills"
+    },
+    "ketchup-video": {
+      "source": "~/.agents/skills"
+    },
+    "launch": {
+      "source": "~/.agents/skills"
+    },
+    "learn-taste": {
+      "source": "~/.agents/skills"
+    },
+    "maintain-formal-verification-skill": {
+      "source": "~/.agents/skills"
+    },
+    "maintain-verification-skill": {
+      "source": "~/.agents/skills"
+    },
+    "make-bot-ui": {
+      "source": "~/.agents/skills"
+    },
+    "match-settings-to-the-task": {
+      "source": "~/.codex/skills/.system"
+    },
+    "mcp-builder": {
+      "source": "~/.agents/skills"
+    },
+    "mobbin-best-practices": {
+      "source": "~/.agents/integration-skills (Mobbin)"
+    },
+    "mobbin-plain-writing": {
+      "source": "~/.agents/integration-skills (Mobbin)"
+    },
+    "mobbin-redesign-screen": {
+      "source": "~/.agents/integration-skills (Mobbin)"
+    },
+    "mobbin-search": {
+      "source": "~/.agents/integration-skills (Mobbin)"
+    },
+    "next-bundle-optimizer": {
+      "source": "~/.agents/skills"
+    },
+    "next-cache-components-adoption": {
+      "source": "~/.agents/skills"
+    },
+    "next-cache-components-optimizer": {
+      "source": "~/.agents/skills"
+    },
+    "next-dev-loop": {
+      "source": "~/.agents/skills"
+    },
+    "nextjs-on-cloudflare": {
+      "source": "~/.agents/skills"
+    },
+    "no-comments": {
+      "source": "~/.agents/skills"
+    },
+    "no-prose": {
+      "source": "~/.agents/skills"
+    },
+    "openai-docs": {
+      "source": "~/.codex/skills/.system",
+      "assets": {
+        "assets/openai.png": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c"
+      },
+      "asset_source": "Bundled Codex system skill icon."
+    },
+    "opportunity-solution-tree": {
+      "source": "~/.agents/skills"
+    },
+    "outcome-roadmap": {
+      "source": "~/.agents/skills"
+    },
+    "playwright": {
+      "source": "~/.agents/skills"
+    },
+    "poteto-help": {
+      "source": "~/.agents/skills"
+    },
+    "poteto-mode": {
+      "source": "~/.agents/skills"
+    },
+    "pricing-strategy": {
+      "source": "~/.agents/skills"
+    },
+    "principle-attack-the-premise": {
+      "source": "~/.agents/skills"
+    },
+    "principle-boundary-discipline": {
+      "source": "~/.agents/skills"
+    },
+    "principle-build-the-lever": {
+      "source": "~/.agents/skills"
+    },
+    "principle-encode-lessons-in-structure": {
+      "source": "~/.agents/skills"
+    },
+    "principle-exhaust-the-design-space": {
+      "source": "~/.agents/skills"
+    },
+    "principle-experience-first": {
+      "source": "~/.agents/skills"
+    },
+    "principle-explain-the-number": {
+      "source": "~/.agents/skills"
+    },
+    "principle-fix-root-causes": {
+      "source": "~/.agents/skills"
+    },
+    "principle-foundational-thinking": {
+      "source": "~/.agents/skills"
+    },
+    "principle-guard-the-context-window": {
+      "source": "~/.agents/skills"
+    },
+    "principle-laziness-protocol": {
+      "source": "~/.agents/skills"
+    },
+    "principle-make-operations-idempotent": {
+      "source": "~/.agents/skills"
+    },
+    "principle-migrate-callers-then-delete-legacy-apis": {
+      "source": "~/.agents/skills"
+    },
+    "principle-minimize-reader-load": {
+      "source": "~/.agents/skills"
+    },
+    "principle-model-the-domain": {
+      "source": "~/.agents/skills"
+    },
+    "principle-never-block-on-the-human": {
+      "source": "~/.agents/skills"
+    },
+    "principle-outcome-oriented-execution": {
+      "source": "~/.agents/skills"
+    },
+    "principle-prove-it-works": {
+      "source": "~/.agents/skills"
+    },
+    "principle-redesign-from-first-principles": {
+      "source": "~/.agents/skills"
+    },
+    "principle-separate-before-serializing-shared-state": {
+      "source": "~/.agents/skills"
+    },
+    "principle-sequence-verifiable-units": {
+      "source": "~/.agents/skills"
+    },
+    "principle-subtract-before-you-add": {
+      "source": "~/.agents/skills"
+    },
+    "principle-test-behavior-not-implementation": {
+      "source": "~/.agents/skills"
+    },
+    "principle-type-system-discipline": {
+      "source": "~/.agents/skills"
+    },
+    "prioritize-features": {
+      "source": "~/.agents/skills"
+    },
+    "product-marketing": {
+      "source": "~/.agents/skills"
+    },
+    "product-strategy": {
+      "source": "~/.agents/skills"
+    },
+    "recall": {
+      "source": "~/.agents/skills"
+    },
+    "receiving-code-review": {
+      "source": "~/.agents/skills"
+    },
+    "reflect": {
+      "source": "~/.agents/skills"
+    },
+    "reframe": {
+      "source": "~/.agents/skills"
+    },
+    "requesting-code-review": {
+      "source": "~/.agents/skills"
+    },
+    "research-plan": {
+      "source": "~/.agents/skills"
+    },
+    "review-agent": {
+      "source": "~/.codex/skills/.system"
+    },
+    "review-animations": {
+      "source": "~/.agents/skills"
+    },
+    "sandbox-migrate-to-next": {
+      "source": "~/.agents/skills"
+    },
+    "sandbox-next": {
+      "source": "~/.agents/skills"
+    },
+    "sandbox-stable": {
+      "source": "~/.agents/skills"
+    },
+    "security-review": {
+      "source": "~/.agents/skills"
+    },
+    "security-threat-model": {
+      "source": "~/.agents/skills"
+    },
+    "setup-pstack": {
+      "source": "~/.agents/skills"
+    },
+    "sharpen": {
+      "source": "~/.agents/skills"
+    },
+    "show-me-your-work": {
+      "source": "~/.agents/skills"
+    },
+    "skill-creator": {
+      "source": "~/.agents/skills"
+    },
+    "skill-installer": {
+      "source": "~/.codex/skills/.system",
+      "assets": {
+        "assets/skill-installer.png": "14f24321c0c1cafd9b47dcabdcb1f677a971a7e23e5dab22d528c3f3342add27"
+      },
+      "asset_source": "Bundled Codex system skill icon."
+    },
+    "startup-workflow": {
+      "source": "~/.agents/skills"
+    },
+    "statechart": {
+      "source": "~/.agents/skills"
+    },
+    "subagent-driven-development": {
+      "source": "~/.agents/skills"
+    },
+    "summarize-interview": {
+      "source": "~/.agents/skills"
+    },
+    "swarm": {
+      "source": "~/.agents/skills"
+    },
+    "swift-concurrency": {
+      "source": "~/.agents/skills"
+    },
+    "swift-testing-expert": {
+      "source": "~/.agents/skills"
+    },
+    "swiftui-expert-skill": {
+      "source": "~/.agents/skills"
+    },
+    "swiftui-pro": {
+      "source": "~/.agents/skills"
+    },
+    "systematic-debugging": {
+      "source": "~/.agents/skills"
+    },
+    "t3-builder": {
+      "source": "~/.agents/skills"
+    },
+    "tdd": {
+      "source": "~/.agents/skills"
+    },
+    "teach": {
+      "source": "~/.agents/skills"
+    },
+    "technical-writing": {
+      "source": "~/.agents/skills"
+    },
+    "test-driven-development": {
+      "source": "~/.agents/skills"
+    },
+    "test-scenarios": {
+      "source": "~/.agents/skills"
+    },
+    "theme-factory": {
+      "source": "~/.agents/skills"
+    },
+    "turnstile-spin": {
+      "source": "~/.agents/skills"
+    },
+    "typesafe-ai": {
+      "source": "~/.agents/skills"
+    },
+    "typescript-best-practices": {
+      "source": "~/.agents/skills"
+    },
+    "ui-ux-audit": {
+      "source": "~/.agents/skills"
+    },
+    "ui-ux-pro-max": {
+      "source": "~/.agents/skills"
+    },
+    "unslop": {
+      "source": "~/.agents/skills"
+    },
+    "usability-test-analysis": {
+      "source": "~/.agents/skills"
+    },
+    "usability-test-plan": {
+      "source": "~/.agents/skills"
+    },
+    "using-git-worktrees": {
+      "source": "~/.agents/skills"
+    },
+    "ux-ui": {
+      "source": "~/.agents/skills"
+    },
+    "vercel-composition-patterns": {
+      "source": "~/.agents/skills"
+    },
+    "vercel-react-best-practices": {
+      "source": "~/.agents/skills"
+    },
+    "verification-before-completion": {
+      "source": "~/.agents/skills"
+    },
+    "viewport-audit": {
+      "source": "~/.agents/skills"
+    },
+    "web-artifacts-builder": {
+      "source": "~/.agents/skills"
+    },
+    "web-design-guidelines": {
+      "source": "~/.agents/skills"
+    },
+    "web-interface-guidelines": {
+      "source": "~/.agents/skills"
+    },
+    "web-perf": {
+      "source": "~/.agents/skills"
+    },
+    "webapp-testing": {
+      "source": "~/.agents/skills"
+    },
+    "why": {
+      "source": "~/.agents/skills"
+    },
+    "workers-best-practices": {
+      "source": "~/.agents/skills"
+    },
+    "workers-profiling": {
+      "source": "~/.agents/skills"
+    },
+    "wrangler": {
+      "source": "~/.agents/skills"
+    },
+    "writing-guidelines": {
+      "source": "~/.agents/skills"
+    },
+    "writing-plans": {
+      "source": "~/.agents/skills"
+    }
+  },
+  "excluded": {
+    ".trash": "Claude skill trash and backup snapshots.",
+    "_gstack-command": "Supplied by optional upstream gstack install.",
+    "ai-router": "Machine-specific router integration.",
+    "autoplan": "Supplied by optional upstream gstack install.",
+    "benchmark": "Supplied by optional upstream gstack install.",
+    "benchmark-models": "Supplied by optional upstream gstack install.",
+    "browse": "Supplied by optional upstream gstack install.",
+    "canary": "Supplied by optional upstream gstack install.",
+    "careful": "Supplied by optional upstream gstack install.",
+    "codex": "Supplied by optional upstream gstack install.",
+    "codex-primary-runtime": "Codex vendor runtime; install with Codex.",
+    "connect-chrome": "Supplied by optional upstream gstack install.",
+    "context-restore": "Supplied by optional upstream gstack install.",
+    "context-save": "Supplied by optional upstream gstack install.",
+    "cso": "Supplied by optional upstream gstack install.",
+    "design-consultation": "Supplied by optional upstream gstack install.",
+    "design-html": "Supplied by optional upstream gstack install.",
+    "design-motion": "Supplied by optional upstream gstack install.",
+    "design-review": "Supplied by optional upstream gstack install.",
+    "design-shotgun": "Supplied by optional upstream gstack install.",
+    "deslop-shared-libs": "Supplied by optional upstream gstack install.",
+    "devex-review": "Supplied by optional upstream gstack install.",
+    "diagram": "Supplied by optional upstream gstack install.",
+    "document-generate": "Supplied by optional upstream gstack install.",
+    "document-release": "Supplied by optional upstream gstack install.",
+    "eval-plan": "Supplied by optional upstream gstack install.",
+    "freeze": "Supplied by optional upstream gstack install.",
+    "gbrain-shared-*": "Machine-specific GBrain integration.",
+    "gstack": "Supplied by optional upstream gstack install.",
+    "gstack-autoplan": "Supplied by optional upstream gstack install.",
+    "gstack-benchmark": "Supplied by optional upstream gstack install.",
+    "gstack-benchmark-models": "Supplied by optional upstream gstack install.",
+    "gstack-browse": "Supplied by optional upstream gstack install.",
+    "gstack-canary": "Supplied by optional upstream gstack install.",
+    "gstack-careful": "Supplied by optional upstream gstack install.",
+    "gstack-claude-code": "Supplied by optional upstream gstack install.",
+    "gstack-codex": "Supplied by optional upstream gstack install.",
+    "gstack-context-restore": "Supplied by optional upstream gstack install.",
+    "gstack-context-save": "Supplied by optional upstream gstack install.",
+    "gstack-cso": "Supplied by optional upstream gstack install.",
+    "gstack-design-consultation": "Supplied by optional upstream gstack install.",
+    "gstack-design-html": "Supplied by optional upstream gstack install.",
+    "gstack-design-motion": "Supplied by optional upstream gstack install.",
+    "gstack-design-review": "Supplied by optional upstream gstack install.",
+    "gstack-design-shotgun": "Supplied by optional upstream gstack install.",
+    "gstack-deslop-shared-libs": "Supplied by optional upstream gstack install.",
+    "gstack-devex-review": "Supplied by optional upstream gstack install.",
+    "gstack-diagram": "Supplied by optional upstream gstack install.",
+    "gstack-document-generate": "Supplied by optional upstream gstack install.",
+    "gstack-document-release": "Supplied by optional upstream gstack install.",
+    "gstack-eval-plan": "Supplied by optional upstream gstack install.",
+    "gstack-freeze": "Supplied by optional upstream gstack install.",
+    "gstack-guard": "Supplied by optional upstream gstack install.",
+    "gstack-health": "Supplied by optional upstream gstack install.",
+    "gstack-ios-clean": "Supplied by optional upstream gstack install.",
+    "gstack-ios-design-review": "Supplied by optional upstream gstack install.",
+    "gstack-ios-fix": "Supplied by optional upstream gstack install.",
+    "gstack-ios-qa": "Supplied by optional upstream gstack install.",
+    "gstack-ios-sync": "Supplied by optional upstream gstack install.",
+    "gstack-land-and-deploy": "Supplied by optional upstream gstack install.",
+    "gstack-landing-report": "Supplied by optional upstream gstack install.",
+    "gstack-learn": "Supplied by optional upstream gstack install.",
+    "gstack-make-pdf": "Supplied by optional upstream gstack install.",
+    "gstack-modernize": "Supplied by optional upstream gstack install.",
+    "gstack-office-hours": "Supplied by optional upstream gstack install.",
+    "gstack-open-gstack-browser": "Supplied by optional upstream gstack install.",
+    "gstack-pair-agent": "Supplied by optional upstream gstack install.",
+    "gstack-plan-ceo-review": "Supplied by optional upstream gstack install.",
+    "gstack-plan-design-review": "Supplied by optional upstream gstack install.",
+    "gstack-plan-devex-review": "Supplied by optional upstream gstack install.",
+    "gstack-plan-tune": "Supplied by optional upstream gstack install.",
+    "gstack-qa": "Supplied by optional upstream gstack install.",
+    "gstack-qa-only": "Supplied by optional upstream gstack install.",
+    "gstack-retro": "Supplied by optional upstream gstack install.",
+    "gstack-review": "Supplied by optional upstream gstack install.",
+    "gstack-runaway-stopper": "Supplied by optional upstream gstack install.",
+    "gstack-scrape": "Supplied by optional upstream gstack install.",
+    "gstack-setup-browser-cookies": "Supplied by optional upstream gstack install.",
+    "gstack-setup-deploy": "Supplied by optional upstream gstack install.",
+    "gstack-setup-gbrain": "Supplied by optional upstream gstack install.",
+    "gstack-ship": "Supplied by optional upstream gstack install.",
+    "gstack-skillify": "Supplied by optional upstream gstack install.",
+    "gstack-spec": "Supplied by optional upstream gstack install.",
+    "gstack-sync-gbrain": "Supplied by optional upstream gstack install.",
+    "gstack-test-audit": "Supplied by optional upstream gstack install.",
+    "gstack-ubicloud": "Supplied by optional upstream gstack install.",
+    "gstack-unfreeze": "Supplied by optional upstream gstack install.",
+    "gstack-upgrade": "Supplied by optional upstream gstack install.",
+    "gstack-verify": "Supplied by optional upstream gstack install.",
+    "gstack-write-skill": "Supplied by optional upstream gstack install.",
+    "guard": "Supplied by optional upstream gstack install.",
+    "health": "Supplied by optional upstream gstack install.",
+    "ios-clean": "Supplied by optional upstream gstack install.",
+    "ios-design-review": "Supplied by optional upstream gstack install.",
+    "ios-fix": "Supplied by optional upstream gstack install.",
+    "ios-qa": "Supplied by optional upstream gstack install.",
+    "ios-sync": "Supplied by optional upstream gstack install.",
+    "land-and-deploy": "Supplied by optional upstream gstack install.",
+    "landing-report": "Supplied by optional upstream gstack install.",
+    "learn": "Supplied by optional upstream gstack install.",
+    "make-pdf": "Supplied by optional upstream gstack install.",
+    "modernize": "Supplied by optional upstream gstack install.",
+    "office-hours": "Supplied by optional upstream gstack install.",
+    "open-gstack-browser": "Supplied by optional upstream gstack install.",
+    "pair-agent": "Supplied by optional upstream gstack install.",
+    "plan-ceo-review": "Supplied by optional upstream gstack install.",
+    "plan-design-review": "Supplied by optional upstream gstack install.",
+    "plan-devex-review": "Supplied by optional upstream gstack install.",
+    "plan-tune": "Supplied by optional upstream gstack install.",
+    "pollymarket": "Trading skill outside this setup.",
+    "polymarket-deep-research": "Trading skill outside this setup.",
+    "qa": "Supplied by optional upstream gstack install.",
+    "qa-only": "Supplied by optional upstream gstack install.",
+    "retro": "Supplied by optional upstream gstack install.",
+    "review": "Supplied by optional upstream gstack install.",
+    "runaway-stopper": "Supplied by optional upstream gstack install.",
+    "scrape": "Supplied by optional upstream gstack install.",
+    "setup-browser-cookies": "Supplied by optional upstream gstack install.",
+    "setup-deploy": "Supplied by optional upstream gstack install.",
+    "setup-gbrain": "Supplied by optional upstream gstack install.",
+    "ship": "Supplied by optional upstream gstack install.",
+    "skillify": "Supplied by optional upstream gstack install.",
+    "spec": "Supplied by optional upstream gstack install.",
+    "sync-gbrain": "Supplied by optional upstream gstack install.",
+    "synced": "Claude synced bucket may contain private state.",
+    "test-audit": "Supplied by optional upstream gstack install.",
+    "ubicloud": "Supplied by optional upstream gstack install.",
+    "unfreeze": "Supplied by optional upstream gstack install.",
+    "verify": "Supplied by optional upstream gstack install.",
+    "write-skill": "Supplied by optional upstream gstack install."
+  },
+  "skipped_files": {
+    "design-taste-frontend/.jev-managed": "Installer marker, cache, or backup.",
+    "hallmark/.steve-installed": "Installer marker, cache, or backup.",
+    "next-dev-loop/.jev-managed": "Installer marker, cache, or backup.",
+    "security-review/.jev-managed": "Installer marker, cache, or backup.",
+    "typesafe-ai/.jev-managed": "Installer marker, cache, or backup."
+  },
+  "asset_review": "Raster metadata removed at export. Reviewed PNG, JPEG, and WebP files are pinned to SHA-256 digests. Asset scans also checked for visible private names, filesystem paths, and account addresses."
+}
