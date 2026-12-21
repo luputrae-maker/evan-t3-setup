@@ -107,7 +107,7 @@ To create museum or magazine quality work, use the design philosophy as the foun
 
 **Text as a contextual element**: Text is always minimal and visual-first, but let context guide whether that means whisper-quiet labels or bold typographic gestures. A punk venue poster might have larger, more aggressive type than a minimalist ceramics studio identity. Most of the time, font should be thin. All use of fonts must be design-forward and prioritize visual communication. Regardless of text scale, nothing falls off the page and nothing overlaps. Every element must be contained within the canvas boundaries with proper margins. Check carefully that all text, graphics, and visual elements have breathing room and clear separation. This is non-negotiable for professional execution. **IMPORTANT: Use different fonts if writing text. Use fonts already installed or get them from their licensed distributor. Regardless of approach, sophistication is non-negotiable.**
 
-Start with the licensed typefaces in `canvas-fonts/` or fonts already available in the target environment. Make the typography part of the artwork. For Arsenal SC, Erica One, Italiana, and Poiret One, get the original family and its OFL notice from [Google Fonts](https://fonts.google.com/) when downloads are allowed.
+Start with the licensed typefaces in `canvas-fonts/` or fonts already available in the target environment. Make the typography part of the artwork. Arsenal SC, Erica One, Italiana, and Poiret One are bundled with their original OFL notices.
 
 To push boundaries, follow design instinct/intuition while using the philosophy as a guiding principle. Embrace ultimate design freedom and choice. Push aesthetics and design to the frontier. 
 

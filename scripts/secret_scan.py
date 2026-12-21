@@ -115,7 +115,7 @@ def git(*args):
     ).stdout
 
 
-def reviewed_assets(root, staged):
+def reviewed_files(root, staged):
     manifest_path = PACK_MANIFEST
     if staged:
         try:
@@ -133,9 +133,10 @@ def reviewed_assets(root, staged):
         manifest = candidate.read_bytes()
     skills = json.loads(manifest)["exported"]
     return {
-        manifest_path.parent / "skills" / name / asset: digest
+        manifest_path.parent / "skills" / name / relative: (kind, digest)
         for name, skill in skills.items()
-        for asset, digest in skill.get("assets", {}).items()
+        for kind in ("assets", "ofl_notices")
+        for relative, digest in skill.get(kind, {}).items()
     }
 
 
@@ -162,13 +163,13 @@ def files(root, staged, explicit_root):
         yield Path(os.fsdecode(path)), None
 
 
-def scan_file(root, path, index_entry, assets):
+def scan_file(root, path, index_entry, reviewed):
     candidate = root / path
     if index_entry is None:
         if candidate.resolve() != candidate:
             return [(0, "symlink or symlinked parent")]
         if not candidate.exists():
-            return [(0, "reviewed asset is missing")] if path in assets else []
+            return [(0, "reviewed file is missing")] if path in reviewed else []
     if PRIVATE_NAMES.fullmatch(path.name) or any(part in PRIVATE_DIRS for part in path.parts[:-1]):
         return [(0, "credential, dependency, log, or state file")]
     if index_entry is not None:
@@ -186,17 +187,25 @@ def scan_file(root, path, index_entry, assets):
             return [(0, "file exceeds scan size limit")]
         data = candidate.read_bytes()
     suffix = path.suffix.lower()
-    if path in assets:
+    kind, digest = reviewed.get(path, (None, None))
+    if kind and hashlib.sha256(data).hexdigest() != digest:
+        return [(0, "reviewed file checksum mismatch")]
+    if kind == "assets":
         signature = ASSET_SIGNATURES.get(suffix)
         if (
             signature is None
             or not data.startswith(signature)
             or (suffix == ".webp" and data[8:12] != b"WEBP")
             or (suffix == ".pdf" and not data.rstrip().endswith(b"%%EOF"))
-            or hashlib.sha256(data).hexdigest() != assets[path]
         ):
-            return [(0, "reviewed asset signature or checksum mismatch")]
+            return [(0, "reviewed asset signature mismatch")]
         return []
+    if kind == "ofl_notices" and (
+        not path.name.endswith("-OFL.txt")
+        or not data.startswith(b"Copyright ")
+        or b"SIL OPEN FONT LICENSE" not in data
+    ):
+        return [(0, "invalid reviewed OFL notice")]
     if suffix in ASSET_SIGNATURES:
         return [(0, "unreviewed binary asset")]
     try:
@@ -210,6 +219,7 @@ def scan_file(root, path, index_entry, assets):
         (number, label)
         for number, line in enumerate(content.splitlines(), 1)
         for label in rules_for(line, literal_assignments)
+        if not (kind == "ofl_notices" and number == 1 and label == "email address")
     ]
 
 
@@ -224,27 +234,27 @@ def main():
         parser.error("scan root must be a directory")
     count = findings = 0
     try:
-        assets = reviewed_assets(root, args.staged)
-        unseen_assets = set(assets)
+        reviewed = reviewed_files(root, args.staged)
+        unseen = set(reviewed)
         for path, index_entry in files(root, args.staged, args.root is not None):
             count += 1
-            unseen_assets.discard(path)
+            unseen.discard(path)
             for label in rules_for(path.as_posix()):
                 print(f"<redacted path>: {label}", file=sys.stderr)
                 findings += 1
             try:
-                hits = scan_file(root, path, index_entry, assets)
+                hits = scan_file(root, path, index_entry, reviewed)
             except (OSError, RuntimeError, subprocess.CalledProcessError):
                 hits = [(0, "file could not be scanned")]
             for number, label in hits:
                 location = f"{safe_name(path)}:{number}" if number else safe_name(path)
                 print(f"{location}: {label}", file=sys.stderr)
                 findings += 1
-        for path in sorted(unseen_assets):
-            print(f"{safe_name(path)}: reviewed asset is missing", file=sys.stderr)
+        for path in sorted(unseen):
+            print(f"{safe_name(path)}: reviewed file is missing", file=sys.stderr)
             findings += 1
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError):
-        print("Secret scan could not read files or the reviewed asset manifest.", file=sys.stderr)
+        print("Secret scan could not read files or the reviewed file manifest.", file=sys.stderr)
         return 2
     result = f"{findings} findings" if findings else "clean"
     print(f"Secret scan: {result} across {count} files.")
