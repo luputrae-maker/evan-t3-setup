@@ -1,0 +1,18 @@
+{
+  "name": "vercel-composition-patterns",
+  "repository": "https://github.com/vercel-labs/agent-skills",
+  "commit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+  "source_path": "skills/composition-patterns",
+  "license": "MIT",
+  "installed_at": "2026-10-17",
+  "local_changes": [
+    "Added local Pi portability, version compatibility and safety notes; upstream rules/resources otherwise retained."
+  ],
+  "optimization_2026_10_17": {
+    "summary": "Local routing/description optimization; upstream content otherwise unchanged.",
+    "previous_sha256": {
+      "SKILL.md": "9dda7445df0990b5924270f127feba2b118c150f8843fb78db83a3aa6a94e6ea"
+    },
+    "previous_provenance_sha256": "f7009618093dbe6956077f1e86a791e3e4972ccb029296fe8629b7e0445d9c58"
+  }
+}

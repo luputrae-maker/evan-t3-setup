@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+import argparse
+import colorsys
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+CODE = {
+    ".astro", ".c", ".cpp", ".cs", ".css", ".dart", ".go", ".h", ".html", ".java",
+    ".js", ".jsx", ".kt", ".less", ".liquid", ".mjs", ".php", ".py", ".rb", ".rs",
+    ".sass", ".scss", ".sh", ".sql", ".svelte", ".swift", ".ts", ".tsx", ".vue",
+}
+COPY = {".md", ".mdx", ".rst", ".txt", ".json", ".yaml", ".yml"}
+UI = {
+    ".astro", ".css", ".dart", ".html", ".js", ".jsx", ".less", ".liquid", ".mjs",
+    ".mdx", ".sass", ".scss", ".svelte", ".swift", ".ts", ".tsx", ".vue",
+}
+FILLER_COMMENT = re.compile(
+    r"^\s*(?:#|//|/\*+|\*|<!--|--\s)\s*(?:"
+    r"This (?:function|method|class|code|section|line)\b|"
+    r"(?:First|Next|Now),? (?:we|let.s)\b|"
+    r"(?:Import (?:the necessary|required) (?:modules|libraries|dependencies)|"
+    r"Initialize (?:the )?variables|Return (?:the )?result)\b)",
+    re.IGNORECASE,
+)
+GENERIC_COPY = re.compile(
+    r"\b(?:revolutionize the way|unlock (?:your|the|the full) potential|"
+    r"say goodbye to .{1,80} and hello to|in today.s fast-paced (?:world|landscape)|"
+    r"take .{1,40} to the next level|seamless experience|one-stop solution|"
+    r"game-changing (?:solution|platform)|empower(?:ing)? you to)\b",
+    re.IGNORECASE,
+)
+EMOJI = re.compile(
+    "[\U0001f300-\U0001faff\u2600-\u26ff\u2700-\u27bf]"
+)
+HEX_COLOR = r"\#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b"
+COLOR_VALUE = HEX_COLOR + r"|(?:rgba?|hsla?|oklch|oklab|lab|lch)\("
+NAMED_COLOR = r"(?:black|white|gray|grey|red|pink|orange|yellow|green|blue|purple|violet|indigo|fuchsia|magenta)\b"
+COLOR_PROPERTY = re.compile(
+    r"""(?ix)
+    (?<![\w-])
+    (?:color|background(?:-?color)?|(?:border|outline)(?:[\w-]*color)?|
+       fill|stroke|(?:box|text)-?shadow|tintColor)
+    ["']?\s*[:=]\s*["']?[^;{}\n]*?(?:"""
+    + COLOR_VALUE + r")"
+)
+TAILWIND_LITERAL = re.compile(
+    r"\b(?:bg|text|border|outline|ring|fill|stroke|from|via|to)-\[\s*(?:"
+    + COLOR_VALUE + r")"
+)
+NAMED_COLOR_PROPERTY = re.compile(
+    r"""(?ix)(?<![\w-])(?:color|background(?:-?color)?|border-?color|fill|stroke)["']?\s*[:=]\s*["']?"""
+    + NAMED_COLOR + r"(?=[\s;'\"},]|$)"
+)
+TOKEN_DECLARATION = re.compile(r"^\s*--[\w-]+\s*:")
+TOKEN_FILE = re.compile(r"(?:^|[._-])(?:tokens?|palette|theme)(?:s|[._-]|$)", re.I)
+GRADIENT = re.compile(
+    r"(?:linear|radial|conic)-gradient\s*\(([^;}]{1,500})", re.IGNORECASE
+)
+PURPLE_WORD = re.compile(r"\b(?:purple|violet|indigo|fuchsia|magenta|orchid)\b", re.I)
+PURPLE_UTILITY = re.compile(r"\b(?:from|via|to)-(?:purple|violet|indigo|fuchsia)-\d+\b")
+
+
+def git(*args, cwd=None):
+    return subprocess.run(
+        ["git", *args], cwd=cwd, capture_output=True, check=True,
+    ).stdout
+
+
+def changed_files(base):
+    root = Path(git("rev-parse", "--show-toplevel").decode().rstrip("\n"))
+    try:
+        commit = git("rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}", cwd=root)
+    except subprocess.CalledProcessError:
+        if base != "HEAD":
+            raise
+        changes = git("ls-files", "--cached", "-z", cwd=root)
+    else:
+        changes = git(
+            "diff", "--name-only", "--diff-filter=ACMRT", "-z", commit.decode().strip(), "--", cwd=root,
+        )
+    untracked = git("ls-files", "--others", "--exclude-standard", "-z", cwd=root)
+    paths = sorted(set((changes + untracked).split(b"\0")) - {b""})
+    return root, [root / path.decode("utf-8", "surrogateescape") for path in paths]
+
+
+def purple_hex(match):
+    value = match[0][1:]
+    if len(value) in {3, 4}:
+        value = "".join(character * 2 for character in value[:3])
+    if len(value) not in {6, 8}:
+        return False
+    rgb = [int(value[index : index + 2], 16) / 255 for index in (0, 2, 4)]
+    hue, lightness, saturation = colorsys.rgb_to_hls(*rgb)
+    return 0.67 <= hue <= 0.87 and saturation >= 0.3 and 0.15 <= lightness <= 0.85
+
+
+def findings(path, content):
+    suffix = path.suffix.lower()
+    is_ui = suffix in UI
+    token_file = TOKEN_FILE.search(path.stem) is not None
+    emoji_lines = []
+    for number, line in enumerate(content.splitlines(), 1):
+        if suffix in CODE and FILLER_COMMENT.search(line):
+            yield number, "filler comment"
+        if GENERIC_COPY.search(line):
+            yield number, "generic copy"
+        if not is_ui:
+            continue
+        if EMOJI.search(line):
+            emoji_lines.extend([number] * len(EMOJI.findall(line)))
+        if not token_file and not TOKEN_DECLARATION.match(line):
+            if COLOR_PROPERTY.search(line) or TAILWIND_LITERAL.search(line) or NAMED_COLOR_PROPERTY.search(line):
+                yield number, "literal UI color, use a design token"
+        if PURPLE_UTILITY.search(line):
+            yield number, "purple gradient utility, check the project's palette"
+    if len(emoji_lines) >= 3:
+        yield emoji_lines[0], "emoji-heavy UI, review decorative glyphs"
+    if is_ui and not token_file:
+        for gradient in GRADIENT.finditer(content):
+            start = content.rfind("\n", 0, gradient.start()) + 1
+            if TOKEN_DECLARATION.match(content[start : gradient.start()]):
+                continue
+            value = re.sub(r"var\([^)]*\)", "", gradient[1], flags=re.I)
+            if PURPLE_WORD.search(value) or any(
+                purple_hex(match) for match in re.finditer(HEX_COLOR, value)
+            ):
+                number = content.count("\n", 0, gradient.start()) + 1
+                yield number, "purple gradient, check the project's palette"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Flag common anti-slop findings for review.")
+    parser.add_argument("--base", default="HEAD", help="Git revision for the changed-file scan")
+    parser.add_argument("files", nargs="*", type=Path, help="paths to scan instead of Git changes")
+    args = parser.parse_args()
+    try:
+        root, paths = (Path.cwd(), args.files) if args.files else changed_files(args.base)
+    except (OSError, subprocess.CalledProcessError):
+        print("Anti-slop check could not read Git changes. Run from a Git project or pass file paths.", file=sys.stderr)
+        return 2
+    count = hits = errors = 0
+    for path in sorted(set(paths)):
+        if path.suffix.lower() not in CODE | COPY:
+            continue
+        location = path.relative_to(root) if path.is_relative_to(root) else path
+        if not path.is_file() or path.is_symlink():
+            if args.files:
+                print(f"{location}: expected a regular file", file=sys.stderr)
+                errors += 1
+            continue
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            print(f"{location}: could not read as UTF-8", file=sys.stderr)
+            errors += 1
+            continue
+        count += 1
+        for number, label in sorted(set(findings(path, content))):
+            print(f"{location}:{number}: {label}")
+            hits += 1
+    print(f"Anti-slop check: {hits} findings across {count} files.")
+    return 2 if errors else int(hits > 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

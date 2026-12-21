@@ -1,0 +1,12 @@
+{
+  "pencil": {"command": "pencil-mcp", "args": ["--app", "cursor"]},
+  "figma": {"url": "https://mcp.figma.com/mcp", "default": true, "t3": true},
+  "figma-desktop": {"url": "http://127.0.0.1:3846/mcp"},
+  "mobbin": {"url": "https://api.mobbin.com/mcp", "default": true},
+  "gbrain": {"command": "mcp-gbrain", "t3": true, "env_names": ["GBRAIN_AUTH"]},
+  "github": {"command": "mcp-github", "env_names": ["GITHUB_PERSONAL_ACCESS_TOKEN"]},
+  "playwright": {"command": "playwright-mcp", "args": ["--headless"]},
+  "context7": {"command": "context7-mcp", "env_names": ["CONTEXT7_API_KEY"]},
+  "netlify": {"command": "netlify-mcp", "env_names": ["NETLIFY_AUTH_TOKEN"]},
+  "youtrack": {"command": "mcp-youtrack", "env_names": ["YOUTRACK_URL", "YOUTRACK_TOKEN"]}
+}

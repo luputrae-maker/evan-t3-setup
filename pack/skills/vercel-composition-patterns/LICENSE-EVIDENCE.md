@@ -1,0 +1,1 @@
+Upstream licensing declaration: MIT. Preserved in SKILL.md (React skills) and the License section of UPSTREAM-README.md. Upstream repository has no standalone LICENSE file at this commit. No copyright holder or additional license terms have been invented.

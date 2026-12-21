@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/miguelclavel/ux-research-skills",
+  "commit": "6c4b54c4e9bfdba83c4834a0fcb7ab9ec5b81a09",
+  "source_directory": "skills/usability-test-plan",
+  "license": "MIT; see LICENSE",
+  "source_sha256": {
+    "SKILL.md": "8f8676ae41a63bc2d600552b62d0150d2544a82ee47b23f17e0bda880805b5ec"
+  },
+  "adaptations": "Pi instruction wrapper; original SKILL preserved as UPSTREAM.md when replaced. Local optional scope and safety notes. No upstream code executed.",
+  "optimization_2026_10_17": {
+    "summary": "Local routing/description optimization; upstream content otherwise unchanged.",
+    "previous_sha256": {
+      "SKILL.md": "8f5253f8e711867f008c1636f94a31832bdbbf14295ed59188aababcc2aa61fc"
+    },
+    "previous_provenance_sha256": "7bded6c3a32fe2f3e1270da2e5e6d35ab6db8876f77d8c7f1043424d77009aa2"
+  }
+}
