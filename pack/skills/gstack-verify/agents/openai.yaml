@@ -1,0 +1,6 @@
+interface:
+  display_name: "gstack-verify"
+  short_description: "Use when coding: run the checks and tests /ship picks until green. Build loop: run the repo's checks and the tests..."
+  default_prompt: "Use gstack-verify for this task."
+policy:
+  allow_implicit_invocation: true

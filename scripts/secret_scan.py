@@ -12,11 +12,14 @@ import sys
 REPO = Path(__file__).resolve().parents[1]
 MAX_BYTES = 5_000_000
 PACK_MANIFEST = Path("pack/skills-manifest.json")
-RASTER_SIGNATURES = {
+ASSET_SIGNATURES = {
     ".jpg": b"\xff\xd8\xff",
     ".jpeg": b"\xff\xd8\xff",
     ".png": b"\x89PNG\r\n\x1a\n",
     ".webp": b"RIFF",
+    ".pdf": b"%PDF-",
+    ".ttf": b"\x00\x01\x00\x00",
+    ".otf": b"OTTO",
 }
 PRIVATE_NAMES = re.compile(
     r"(?i)^(?:\.env(?:\..*)?|auth\.json|\.claude\.json|.*credentials\.(?:json|ya?ml)|"
@@ -165,7 +168,7 @@ def scan_file(root, path, index_entry, assets):
         if candidate.resolve() != candidate:
             return [(0, "symlink or symlinked parent")]
         if not candidate.exists():
-            return [(0, "reviewed image is missing")] if path in assets else []
+            return [(0, "reviewed asset is missing")] if path in assets else []
     if PRIVATE_NAMES.fullmatch(path.name) or any(part in PRIVATE_DIRS for part in path.parts[:-1]):
         return [(0, "credential, dependency, log, or state file")]
     if index_entry is not None:
@@ -182,17 +185,20 @@ def scan_file(root, path, index_entry, assets):
         if info.st_size > MAX_BYTES:
             return [(0, "file exceeds scan size limit")]
         data = candidate.read_bytes()
+    suffix = path.suffix.lower()
     if path in assets:
-        suffix = path.suffix.lower()
-        signature = RASTER_SIGNATURES.get(suffix)
+        signature = ASSET_SIGNATURES.get(suffix)
         if (
             signature is None
             or not data.startswith(signature)
             or (suffix == ".webp" and data[8:12] != b"WEBP")
+            or (suffix == ".pdf" and not data.rstrip().endswith(b"%%EOF"))
             or hashlib.sha256(data).hexdigest() != assets[path]
         ):
-            return [(0, "reviewed image signature or checksum mismatch")]
+            return [(0, "reviewed asset signature or checksum mismatch")]
         return []
+    if suffix in ASSET_SIGNATURES:
+        return [(0, "unreviewed binary asset")]
     try:
         content = data.decode("utf-8")
     except UnicodeDecodeError:
@@ -235,7 +241,7 @@ def main():
                 print(f"{location}: {label}", file=sys.stderr)
                 findings += 1
         for path in sorted(unseen_assets):
-            print(f"{safe_name(path)}: reviewed image is missing", file=sys.stderr)
+            print(f"{safe_name(path)}: reviewed asset is missing", file=sys.stderr)
             findings += 1
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError):
         print("Secret scan could not read files or the reviewed asset manifest.", file=sys.stderr)

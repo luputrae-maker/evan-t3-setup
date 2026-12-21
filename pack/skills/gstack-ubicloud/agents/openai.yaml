@@ -1,0 +1,6 @@
+interface:
+  display_name: "gstack-ubicloud"
+  short_description: "Run a heavy suite, build or eval on an ephemeral 16-vCPU Ubicloud VM: TTL-named VMs, a reaper, quota preflight and a..."
+  default_prompt: "Use gstack-ubicloud for this task."
+policy:
+  allow_implicit_invocation: true

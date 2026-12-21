@@ -50,6 +50,8 @@ Claude Code, Codex, and OpenCode get managed blocks in their global Markdown fil
 
 Existing MCP entries with the same name take precedence. Review the service address and enabled state in the agent’s MCP settings. An existing entry may point at a different server than the one in the pack.
 
+On upgrade, the installer backs up and removes its untouched YouTrack entries and launcher files. It preserves independently configured entries and launchers. If there is a conflict with a managed file you edited, compare it with the backup and resolve the conflict before retrying.
+
 If the installer reports malformed markers, an unsupported config format, or a path conflict, correct the file or path and rerun the dry run. For OpenCode JSONC with comments, keep a private copy and migrate to valid JSON only if you want the installer to merge it. For symlinks outside the selected home, use a real directory inside that home. Preserve any existing rules or skills you want to keep when resolving a collision.
 
 Review the uninstall dry run before restoring.
@@ -75,19 +77,42 @@ Perform these steps yourself, through each approved provider’s flow. Use exist
 | Figma | Sign in to the account permitted for the project. Finish the remote MCP authorization in the client, or enable the local desktop server in Figma if you need it and it is allowed. |
 | Mobbin | Sign in and authorize the remote MCP connection in the client. |
 | Netlify | Sign in to the approved Netlify account and set up the integration’s supported auth source. |
-| YouTrack | Sign in to the correct YouTrack instance and provision whatever access the approved server requires. |
+| Atlassian Rovo for Jira and Confluence | Complete browser OAuth yourself after enabling the approved connection. Your company admin may need to allow the client or callback URL. See [Connect Atlassian](#connect-atlassian-for-jira-and-confluence). |
 
 Source instructions for [Claude Code authentication](https://code.claude.com/docs/en/authentication), [Codex authentication](https://developers.openai.com/codex/auth/), [OpenCode providers](https://opencode.ai/docs/providers/), and [GitHub CLI authentication](https://docs.github.com/en/github-cli/github-cli/quickstart).
 
 ## Connect MCP servers
 
-The base installer adds Figma and Mobbin definitions to Claude Code and Cursor. It installs the MCP catalog as disabled entries in Codex and OpenCode. For OpenCode, it uses the current nested server format on a fresh home and retains the flat format in an existing legacy config. Run `./install.sh --dry-run --with-local-mcp` before using `--with-local-mcp` to add the rest of the catalog to Claude Code and Cursor. Prepare the required commands and local settings first.
+The base installer adds Figma and Mobbin definitions to Claude Code and Cursor. It installs the MCP catalog as disabled entries in Codex and OpenCode. For OpenCode, it uses the current nested server format on a fresh home and retains the flat format in an existing legacy config. Run `./install.sh --dry-run --with-local-mcp` before using `--with-local-mcp` to add the optional local servers to Claude Code and Cursor. Prepare the required commands and local settings first. Atlassian uses a separate opt-in for those two clients.
 
 See [pack/mcp.json](pack/mcp.json) for transports, expected command names, and environment variable names. Some local commands in the catalog are adapter names from the old setup. Install an approved server and change the configured command to its installed executable, or provide a local shim under the catalog name. For Pencil, use the MCP executable supplied by its approved Cursor extension. Set values through your approved local environment or provider UI. Enable only servers you need. A verified config entry means the address or command was written. Complete your own connection test after sign-in.
 
-### Configure GitHub, GBrain, and YouTrack
+### Connect Atlassian for Jira and Confluence
 
-The installer adds `mcp-github`, `mcp-gbrain`, and `mcp-youtrack` under `~/.local/bin` when those paths are free. An existing launcher stays in place. New MCP entries use the launcher path under the selected home. Each launcher searches your home bin, `PATH`, and the standard Apple Silicon and Intel Homebrew prefixes. Set `HOMEBREW_PREFIX` for a different Homebrew location.
+The pack uses the [official Atlassian Rovo MCP endpoint](https://developer.atlassian.com/cloud/rovo-mcp/guides/getting-started/) at `https://mcp.atlassian.com/v2/mcp`. The installer leaves it disabled in Codex, OpenCode, and the optional T3 merge. Claude Code and Cursor register it only when you opt in because their server files lack a portable, global disabled setting. Wait for company approval before enabling a connection or starting OAuth. [Atlassian OAuth approval guidance](https://support.atlassian.com/rovo/kb/fix-oauth-consent-block-for-atlassian-rovo-mcp-server-in-atlassian-cloud/)
+
+For Claude Code or Cursor, review the dry run, then register the entry.
+
+```sh
+	./install.sh --dry-run --enable-atlassian
+	./install.sh --enable-atlassian
+```
+
+Complete the browser sign-in in the client you plan to use. Confirm the Jira and Confluence sites listed in the Atlassian consent screen.
+
+| Client | Enable and sign in |
+| --- | --- |
+| Claude Code | Open a fresh session, run `/mcp`, and select `atlassian`. Complete the browser OAuth flow. |
+| Cursor | Open MCP settings, select `atlassian`, and start its browser sign-in. |
+| Codex | Enable `atlassian` in MCP settings or set `enabled = true` under `[mcp_servers.atlassian]` in `~/.codex/config.toml`. Run `codex mcp login atlassian` and restart the session after signing in. |
+| OpenCode | In its active user config, remove `"disabled": true` from the nested `mcp.servers.atlassian` entry or set `"enabled": true` on a legacy flat entry. Run `opencode mcp auth atlassian` and complete sign-in. |
+| T3 Code | After the optional settings merge, enable `atlassian` in **Settings → Tools** and use the **Sign in** prompt. If your T3 configuration uses the native client for the connection, sign in through that client. |
+
+See the [Codex MCP guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli), [OpenCode MCP guide](https://opencode.ai/docs/mcp-servers/), and [T3 Code tool settings](https://github.com/pingdotgg/t3code/blob/main/docs/user/tools.md).
+
+### Configure GitHub and GBrain
+
+The installer adds `mcp-github` and `mcp-gbrain` under `~/.local/bin` when those paths are free. An existing launcher stays in place. New MCP entries use the launcher path under the selected home. Each launcher searches your home bin, `PATH`, and the standard Apple Silicon and Intel Homebrew prefixes. Set `HOMEBREW_PREFIX` for a different Homebrew location.
 
 On upgrades, existing MCP entries keep their configured command. If a GUI client cannot find a bare launcher name, edit that entry to use the absolute path to its launcher under your home, or add `~/.local/bin` to the client's launch environment.
 
@@ -95,11 +120,12 @@ On upgrades, existing MCP entries keep their configured command. If a GUI client
 | --- | --- |
 | `mcp-github` | Put the approved `github-mcp-server` binary on the path. Sign in with `gh auth login` to use the active CLI login at runtime, or supply `GITHUB_PERSONAL_ACCESS_TOKEN` through your approved credential store. |
 | `mcp-gbrain` | Install an approved `mcp-remote` executable that supports environment placeholders in headers. Set `GBRAIN_MCP_URL` to the full GBrain MCP endpoint. Use HTTPS for a remote deployment. HTTP is accepted for a loopback endpoint. Supply the complete authorization header value as `GBRAIN_AUTH`, including its scheme when required. |
-| `mcp-youtrack` | Install an approved `mcp-remote` executable that supports environment placeholders in headers. Set `YOUTRACK_URL` to your HTTPS YouTrack site or its full `/mcp` URL. Supply the permanent token as `YOUTRACK_TOKEN`. The launcher adds the Bearer scheme. The launcher uses the bundled Python compatibility shim for discovery responses. |
 
-Provide the environment to the MCP client process through your approved launcher or secret manager. A terminal export only reaches applications started from that terminal. The wrappers keep credentials out of the checkout and out of server command arguments. The Studio-specific secret files are unnecessary. If you use YouTrack's native Streamable HTTP and OAuth support, configure that endpoint directly in a compatible client. [GitHub MCP binary setup](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md), [mcp-remote configuration](https://github.com/punkpeye/mcp-remote), [YouTrack MCP setup](https://www.jetbrains.com/help/youtrack/cloud/model-context-protocol-server.html)
+Provide the environment to the MCP client process through your approved launcher or secret manager. A terminal export only reaches applications started from that terminal. The wrappers keep credentials out of the checkout and server command arguments. [GitHub MCP binary setup](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md), [mcp-remote configuration](https://github.com/punkpeye/mcp-remote)
 
-If you also want the pack to merge the disabled Figma and GBrain entries into T3, give the installer a T3 settings path relative to the selected home. Use the actual path for your T3 profile. The commands below show an example. Substitute the path for your profile.
+### Merge MCP settings into T3 Code
+
+To add the disabled Figma, GBrain, and Atlassian entries to T3, give the installer a settings path relative to the selected home. Substitute the actual path for your T3 profile.
 
 ```sh
 	./install.sh --dry-run --t3-settings .t3/userdata/settings.json
@@ -109,21 +135,9 @@ If you also want the pack to merge the disabled Figma and GBrain entries into T3
 
 Quit T3 before changing its settings file on the target Mac. Reopen it afterward and enable any approved services in Settings. The installer does not need your previous T3 profile, pairing data, or chat database. The GBrain entry uses the installed stdio launcher. For a direct HTTP connection, configure the approved endpoint and authentication through T3 instead. [T3 MCP settings guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/tools.md)
 
-## Add optional gstack skills
+## Build optional gstack tools
 
-If your Mac permits gstack’s dependencies and browser tooling, install it from upstream. Run setup only for the hosts you use.
-
-```sh
-	git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git "$HOME/gstack"
-	cd "$HOME/gstack"
-	./setup --host claude
-	./setup --host codex
-	./setup --host opencode
-	./setup --host cursor
-	./setup --status
-```
-
-If you already have a checkout, use its `./setup --status` to see which hosts it manages. gstack can add commands, dependencies, and host configuration. Follow its own repair and uninstall instructions for those files. [gstack host guide](https://github.com/garrytan/gstack/blob/main/docs/hosts.md)
+The base install includes gstack’s source and skill entries. If the Mac allows Bun and dependency downloads, follow the [gstack build guide](GSTACK.md) to compile the local tools. The base pack works without Bun.
 
 ## Connect Jev to T3 Code
 

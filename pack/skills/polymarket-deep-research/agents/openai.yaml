@@ -1,0 +1,4 @@
+interface:
+  display_name: "Polymarket Deep Research"
+  short_description: "Deep research for Polymarket and prediction markets"
+  default_prompt: "Research this Polymarket topic across trusted sources, social media, and GitHub:"

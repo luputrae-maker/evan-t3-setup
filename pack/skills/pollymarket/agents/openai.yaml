@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pollymarket"
+  short_description: "Shortcut for Polymarket research"
+  default_prompt: "Research this Polymarket topic across trusted sources, social media, and GitHub:"

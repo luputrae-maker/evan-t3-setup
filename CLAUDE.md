@@ -2,9 +2,9 @@
 
 Start Claude Code from this checkout and paste this instruction.
 
-> Set up Evan’s portable T3 workflow on this Mac using INSTALL.md. Check the prerequisites and run the dry run first, then install and verify the base pack. Preserve any existing user configuration. Report collisions and tell me which sign-ins or optional tools still need my action. Use the accounts and software already approved on this Mac.
+> Set up Evan’s portable T3 design and development workflow on this Mac using INSTALL.md. Check the prerequisites and run the dry run first, then install and verify the base pack, including the gstack design skills. Preserve any existing user configuration. Report collisions and tell me which sign-ins or optional tools still need my action. Leave Atlassian access pending until I have approval and can complete browser sign-in myself. Use the accounts and software already approved on this Mac.
 
-Read [INSTALL.md](INSTALL.md) before running the installer. It describes the release prerequisites, exact commands, and the separate Jev, T3 Code, gstack, and MCP steps. Run these commands from this checkout.
+Read [INSTALL.md](INSTALL.md) before running the installer. It covers prerequisites, optional Jev and T3 Code setup, the gstack build, and Atlassian access for Jira and Confluence. Run these commands from this checkout.
 
 ```sh
 	./scripts/secret-scan.sh

@@ -1,0 +1,6 @@
+interface:
+  display_name: "gstack-modernize"
+  short_description: "Bring an aging PR onto its current base and decide: MODERNIZE, REWORK or CLOSE. Proves the rebase with range-diff..."
+  default_prompt: "Use $gstack-modernize to bring this pull request onto its current base, check for conflicts in meaning as well as in text, and say plainly whether it should stay open."
+policy:
+  allow_implicit_invocation: true

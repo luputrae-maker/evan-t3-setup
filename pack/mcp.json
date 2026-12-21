@@ -8,5 +8,5 @@
   "playwright": {"command": "playwright-mcp", "args": ["--headless"]},
   "context7": {"command": "context7-mcp", "env_names": ["CONTEXT7_API_KEY"]},
   "netlify": {"command": "netlify-mcp", "env_names": ["NETLIFY_AUTH_TOKEN"]},
-  "youtrack": {"command": "mcp-youtrack", "home_command": true, "env_names": ["YOUTRACK_URL", "YOUTRACK_TOKEN"]}
+  "atlassian": {"url": "https://mcp.atlassian.com/v2/mcp", "default": true, "t3": true, "opt_in": true}
 }

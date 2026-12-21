@@ -4,6 +4,8 @@
 Before building, changing, or reviewing a user interface, read `~/.agents/skills/evan-quality-bar/SKILL.md`. Use the project's design system and components. Check spacing rhythm, readable type, contrast, visible keyboard focus, and realistic content without clipping. Check the smallest and largest supported phone and desktop layouts. Cover loading, empty, error, disabled, and success states when the flow can reach them. Capture and critique screenshots of the real interface before reporting completion.
 
 Choose the installed design skills that fit the task. The quality bar names `anti-ai-slop`, `avoid-ai-design`, `antislop`, `frontend-design`, `impeccable`, `hallmark`, `design-taste-frontend`, `interface-design`, `apple-design`, `web-interface-guidelines`, and `a11y-audit`.
+
+For a substantial design change, use the bundled gstack design consultation and design review skills. Start with the user task and the existing product, compare references or distinct directions when they can change the decision, and critique the actual screen against the selected direction.
 <!-- evan-quality-bar:end -->
 
 <!-- pstack-auto:begin -->

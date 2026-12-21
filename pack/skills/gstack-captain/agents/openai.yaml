@@ -1,0 +1,6 @@
+interface:
+  display_name: "gstack-captain"
+  short_description: "Run a crew of coding agents from one controller (also /crew): lanes send READY blocks and never merge; the..."
+  default_prompt: "Use gstack-captain for this task."
+policy:
+  allow_implicit_invocation: true

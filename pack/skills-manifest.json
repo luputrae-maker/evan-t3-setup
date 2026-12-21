@@ -1,5 +1,12 @@
 {
   "exported": {
+    "_gstack-command": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack"
+    },
     "a11y-audit": {
       "source": "~/.agents/skills"
     },
@@ -33,14 +40,54 @@
     "automate-me": {
       "source": "~/.agents/skills"
     },
+    "autoplan": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/autoplan"
+      }
+    },
     "avoid-ai-design": {
-      "source": "~/.agents/skills"
+      "source": "~/.agents/skills",
+      "asset_source": "Installed skill's upstream demonstration images or icon. Image metadata stripped and OCR checked for private text.",
+      "assets": {
+        "docs/before-after.png": "5b3bcee32ec13847c3991162523c14f7012bbb1f148c8ed9ac1ecf37441031ff",
+        "docs/consistency.png": "fb59127c2a83662c0bbeb80df6c595cdaa47b47ce1878258cd987104c3e8b76e",
+        "docs/demo-after.png": "f25123fdb4248f5e53589ba0d25227ad8989eacda45a8118ae1bd69d04d8cf91",
+        "docs/demo-app.png": "5a3f881232e6aec1a03034db1d31d86b768fe2feefd90faf79109db54e2c6f72",
+        "docs/og-image.png": "5c3273b12ad077913d3beb1443454553fd6d8a5630b55643706defb4d138d518",
+        "docs/variants.png": "7717702dcaa506e28ff9a50538ae7274b5b8bf057e065ccabf93b84402859cb9",
+        "docs/x-hero.png": "7c8a0c67b4e9ca62f46cfc865fcb2a6ba7b8f7b09ce3d4a47f21fd8b3f48e527"
+      }
     },
     "basin": {
       "source": "~/.agents/skills"
     },
+    "benchmark": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/benchmark"
+      }
+    },
     "benchmark-checklist": {
       "source": "~/.agents/skills"
+    },
+    "benchmark-models": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/benchmark-models"
+      }
     },
     "better-accessibility": {
       "source": "~/.agents/skills"
@@ -81,8 +128,105 @@
     "bro": {
       "source": "~/.agents/skills"
     },
+    "browse": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/browse"
+      }
+    },
+    "canary": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/canary"
+      }
+    },
     "canvas-design": {
-      "source": "~/.agents/skills"
+      "source": "~/.agents/skills",
+      "asset_source": "Unmodified SIL OFL Canvas Design fonts, with accompanying full license files. Reviewed sfnt name tables and printable metadata.",
+      "assets": {
+        "canvas-fonts/BigShoulders-Bold.ttf": "b43bcd198b9fdf717dd42aa61a34dba32e01aceaeae659d689afd0ca52c37ea2",
+        "canvas-fonts/BigShoulders-Regular.ttf": "18a879fc71978a4447150705caf880a9da3860083c259fd29e6dc03057b6842a",
+        "canvas-fonts/Boldonse-Regular.ttf": "cc2e540604565c0f90a7d8d46194a2f42fc9c45512cd2e39bf03b50eb68c35a4",
+        "canvas-fonts/BricolageGrotesque-Bold.ttf": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d",
+        "canvas-fonts/BricolageGrotesque-Regular.ttf": "972a6d098c9867ae131d0ea99e221e63976b11a19d4b931c2c7ace525674e4f6",
+        "canvas-fonts/CrimsonPro-Bold.ttf": "48f191e38355c8db100eb3ce157c20f9302a3b9a37b44a660f77ecfce3986609",
+        "canvas-fonts/CrimsonPro-Italic.ttf": "52318db3526b644e6efa60be0b3ca5a50e40fbe8bd026c261e0aa206f0772267",
+        "canvas-fonts/CrimsonPro-Regular.ttf": "48fad08cb1917a7b2f2c6fe5135d6c07743a6663cf7631ec4481108aaf081422",
+        "canvas-fonts/DMMono-Regular.ttf": "f98ada968dc3b6b2c08d3f5caaf266977df0bfe0929372b93df5a06cf2ace450",
+        "canvas-fonts/GeistMono-Bold.ttf": "75c0828d5c1ee44b9ef9f4df577bf41595ec362e2ea3f1e558590c9e92c7949d",
+        "canvas-fonts/GeistMono-Regular.ttf": "a55c1b51cda4afeab9e471e7947b85a20f7c8831d7e6b1470c1b7fbdc0f0f15e",
+        "canvas-fonts/Gloock-Regular.ttf": "e86b4ce66dbd3f1f83eee8db99ec96e0da1128c3f53df0e9b3b7472025dfe960",
+        "canvas-fonts/IBMPlexMono-Bold.ttf": "dbd2a2fb024579438d6400a84e57579bfd2dbe67c306c8fd9fde92a61e4f2eea",
+        "canvas-fonts/IBMPlexMono-Regular.ttf": "ab08018ccd276b79fb2c636bb95b9c543598f9d50505fe92506fcb4dae7810cd",
+        "canvas-fonts/IBMPlexSerif-Bold.ttf": "b8d294e9b5c5a0940f167c3ced0f7ef2e3f57082ca3ff096ef30e86e26c1c159",
+        "canvas-fonts/IBMPlexSerif-BoldItalic.ttf": "da64b75f4284f53e7b5c71fa190a35b8bf3494fe19f1804c81c3a53340bca570",
+        "canvas-fonts/IBMPlexSerif-Italic.ttf": "b11f1048745e715a55c9d837b3f10226ca3d78867b7db7251ddad8f98dcf0f38",
+        "canvas-fonts/IBMPlexSerif-Regular.ttf": "77cd233a2af8dc6b1022faea3bb3b01f3c75af68bcf530cb6aeb15982ff3dbb7",
+        "canvas-fonts/InstrumentSans-Bold.ttf": "444f85bf1c4b0e1ce1ca624f6be54bcd832207714ccaf4ea99ee531341683bdf",
+        "canvas-fonts/InstrumentSans-BoldItalic.ttf": "3762f6cef95d6039489ad5ba5787d4c30f17a1ad01e9ac3c816ed69692722a68",
+        "canvas-fonts/InstrumentSans-Italic.ttf": "78e85858e371b2cb4e18f617c10f0f937c0e12a0887ffee98555b24ed305b3a7",
+        "canvas-fonts/InstrumentSans-Regular.ttf": "a22cb26e48fd79bcb01bf2fc92d36785474dce36d9c544ab0a8868c2657c4a87",
+        "canvas-fonts/InstrumentSerif-Italic.ttf": "9c86e4d5a47b50224a2463a9eca8535835257c8e85c470c2c6b454b1af6f046e",
+        "canvas-fonts/InstrumentSerif-Regular.ttf": "56ac3be03ac3ba283196b3e77850ab2ffcf56cfb6fd3212c5620109a972f8c99",
+        "canvas-fonts/JetBrainsMono-Bold.ttf": "a2349098b9e45419e7bf0e2958d6c4937a049dded37387b08be725be4c7615f3",
+        "canvas-fonts/JetBrainsMono-Regular.ttf": "b6b1ff4ddefe36d7f2a6174e1d001cab374e594519ee9049af028d577b64c5f5",
+        "canvas-fonts/Jura-Light.ttf": "c891a381df056b2c4dfe85841e911bf45da0890fa21a7b2692cbe5ea1f505e1e",
+        "canvas-fonts/Jura-Medium.ttf": "c72965cb732a92872643819fd1734128238583cc36b116313859137a51d3368a",
+        "canvas-fonts/LibreBaskerville-Regular.ttf": "2101302538d9e88adb679031c04623e4578b5745e89566284fd2c508d79acae0",
+        "canvas-fonts/Lora-Bold.ttf": "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87",
+        "canvas-fonts/Lora-BoldItalic.ttf": "152f87e71f5ddb60d5c57ecd9132807c947e65c42977193c9164e7c5a6690081",
+        "canvas-fonts/Lora-Italic.ttf": "be627e595184e8afe521f08da0607eee613f1997d423bc8dadc5798995581377",
+        "canvas-fonts/Lora-Regular.ttf": "7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827",
+        "canvas-fonts/NationalPark-Bold.ttf": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53",
+        "canvas-fonts/NationalPark-Regular.ttf": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58",
+        "canvas-fonts/NothingYouCouldDo-Regular.ttf": "d866f985896d3280f4fce72db7e17302c24a0c1fdb0699b6b5ed3af14f944d57",
+        "canvas-fonts/Outfit-Bold.ttf": "6654b93d21301ec61887d3cedd6c11d9df1b1dfb63f9cf45ac7995f6e2235ab1",
+        "canvas-fonts/Outfit-Regular.ttf": "f24945365147c9e783e91d8649959b59be6b00c9ee4ecd2f6b33afbb2dd871fe",
+        "canvas-fonts/PixelifySans-Medium.ttf": "38397504f71c122b03d234ea6f55118e3d5bdbddffd82bedddbd7755d3b3be82",
+        "canvas-fonts/RedHatMono-Bold.ttf": "7ef48353f4be5ddb90f000f6fad48f2b62b3e8c27d9818d8d45ff46c201065e0",
+        "canvas-fonts/RedHatMono-Regular.ttf": "452fe826871b37539f5212b20c87cf30f82f58dd2741f1c96edd1dcbdc0db6b4",
+        "canvas-fonts/Silkscreen-Regular.ttf": "49567408600809e25147e9225ac4f37f410e2df45a750696c45027531fb65f1b",
+        "canvas-fonts/SmoochSans-Medium.ttf": "dd76e6e77cce82f827a8654cd906e9ce58f3aaf78adda63c4a7f655b8ecb41f0",
+        "canvas-fonts/Tektur-Medium.ttf": "52bbe8c9b057b3d2da4eeace31a524b1ea26a1375ae34319cf6900ccc57a4c82",
+        "canvas-fonts/Tektur-Regular.ttf": "162e1b36c4718c5b051b36c971ad7e50d341944f35618f480422ebbe72988f98",
+        "canvas-fonts/WorkSans-Bold.ttf": "240d125fc9f8561363dc1ea3f513501253bd70942f41468f48f0b0cafb0c82e2",
+        "canvas-fonts/WorkSans-BoldItalic.ttf": "a5b2cad813df0aaa7d16621f2e93b5117c25e9bc788bc9a3ad218e9d6348ce34",
+        "canvas-fonts/WorkSans-Italic.ttf": "6b7f7002e0b0c8b261fe878658ef5551e3e59d9f6b609b04efb90dde1e2c1ada",
+        "canvas-fonts/WorkSans-Regular.ttf": "e67985a843df0d3cdee51a3d0f329eb1774a344ad9ff0c9ab923751f1577e2a4",
+        "canvas-fonts/YoungSerif-Regular.ttf": "f8dc08f77abad753a00670af70756a8ace938e5c3f0b770f4f4c2071c4bd8fc6"
+      },
+      "license_sources": [
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexserif/OFL.txt"
+      ]
+    },
+    "captain": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/captain"
+      }
+    },
+    "careful": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/careful"
+      }
     },
     "cf-cli": {
       "source": "~/.agents/skills"
@@ -98,6 +242,43 @@
     },
     "cloudflare-one-migrations": {
       "source": "~/.agents/skills"
+    },
+    "codex": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/codex"
+      }
+    },
+    "connect-chrome": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack"
+    },
+    "context-restore": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/context-restore"
+      }
+    },
+    "context-save": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/context-save"
+      }
     },
     "copywriting": {
       "source": "~/.agents/skills"
@@ -116,6 +297,66 @@
     },
     "create-verification-skill": {
       "source": "~/.agents/skills"
+    },
+    "cso": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/cso"
+      }
+    },
+    "design-consultation": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/design-consultation"
+      }
+    },
+    "design-html": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/design-html"
+      }
+    },
+    "design-motion": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/design-motion"
+      }
+    },
+    "design-review": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/design-review"
+      }
+    },
+    "design-shotgun": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/design-shotgun"
+      }
     },
     "design-taste-frontend": {
       "source": "~/.agents/skills",
@@ -274,11 +515,61 @@
       },
       "asset_source": "Bundled taste-skill demo photography and fallback renders. Photo source and license references remain in the skill."
     },
+    "deslop-shared-libs": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/deslop-shared-libs"
+      }
+    },
+    "devex-review": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/devex-review"
+      }
+    },
+    "diagram": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/diagram"
+      }
+    },
     "dispatching-parallel-agents": {
       "source": "~/.agents/skills"
     },
     "doc-coauthoring": {
       "source": "~/.agents/skills"
+    },
+    "document-generate": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/document-generate"
+      }
+    },
+    "document-release": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/document-release"
+      }
     },
     "durable-objects": {
       "source": "~/.agents/skills"
@@ -291,6 +582,16 @@
     },
     "emil-design-eng": {
       "source": "~/.agents/skills"
+    },
+    "eval-plan": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/eval-plan"
+      }
     },
     "evan-design": {
       "source": "~/.agents/skills"
@@ -332,52 +633,68 @@
       "source": "~/.agents/skills"
     },
     "figma-code-connect": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-code-connect"
     },
     "figma-code-workflows": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-code-workflows"
     },
     "figma-create-new-file": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-create-new-file"
     },
     "figma-design-to-code": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-design-to-code"
     },
     "figma-generate-design": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-generate-design"
     },
     "figma-generate-diagram": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-generate-diagram"
     },
     "figma-generate-library": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-generate-library"
     },
     "figma-generative-plugins": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-generative-plugins"
     },
     "figma-implement-motion": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-implement-motion"
     },
     "figma-shaders": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-shaders"
     },
     "figma-spec": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-spec"
     },
     "figma-swiftui": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-swiftui"
     },
     "figma-use": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-use"
     },
     "figma-use-figjam": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-use-figjam"
     },
     "figma-use-motion": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-use-motion"
     },
     "figma-use-slides": {
-      "source": "~/.agents/integration-skills (Figma)"
+      "source": "~/.agents/integration-skills (Figma)",
+      "integration_path": ".agents/integration-skills/figma-f3f264d9/figma-use-slides"
     },
     "figure-it-out": {
       "source": "~/.agents/skills"
@@ -391,6 +708,16 @@
     "fix-layout-shift": {
       "source": "~/.agents/skills"
     },
+    "freeze": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/freeze"
+      }
+    },
     "frontend-design": {
       "source": "~/.agents/skills"
     },
@@ -398,10 +725,853 @@
       "source": "~/.agents/skills"
     },
     "gh-address-comments": {
-      "source": "~/.agents/skills"
+      "source": "~/.agents/skills",
+      "asset_source": "Installed skill's upstream demonstration images or icon. Image metadata stripped and OCR checked for private text.",
+      "assets": {
+        "assets/github.png": "d55a9baa41798d8b5108e3058df3a5bda09914ea9fd73b49929cc38a8832424f"
+      }
     },
     "gh-fix-ci": {
-      "source": "~/.agents/skills"
+      "source": "~/.agents/skills",
+      "asset_source": "Installed skill's upstream demonstration images or icon. Image metadata stripped and OCR checked for private text.",
+      "assets": {
+        "assets/github.png": "d55a9baa41798d8b5108e3058df3a5bda09914ea9fd73b49929cc38a8832424f"
+      }
+    },
+    "gstack": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude",
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "upstream_revision": "f0cd9f8c4b453c1eadd714e4149174ee01179eae",
+      "assets": {
+        "docs/images/github-2013.png": "0d12a7b07fd78e7075d0797a871d8004ae96656be97ca1df01ea3274ee6482d7",
+        "docs/images/github-2026.png": "fa39571680b60e90f5a4f8ad92c9613bed2721ad426b24333037be290c86b074",
+        "extension/icons/icon-128.png": "e413ca86ce49f0bd44d5f321a73343a6a66ce0ba95d541f100c786ba00f2d8fc",
+        "extension/icons/icon-16.png": "88992671433ab3bfccd7b0dfa482eb346800674b53a23195eff02ea4b16bb118",
+        "extension/icons/icon-48.png": "e13fb9f11126e7237aea19f01f761b5d2bfa5d6f482d0d55d36f80961fef12ee"
+      },
+      "asset_source": "Upstream gstack documentation or extension images. PNG metadata stripped."
+    },
+    "gstack-autoplan": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-autoplan",
+        "cursor": "gstack/portable-hosts/cursor/gstack-autoplan"
+      }
+    },
+    "gstack-benchmark": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-benchmark",
+        "cursor": "gstack/portable-hosts/cursor/gstack-benchmark"
+      }
+    },
+    "gstack-benchmark-models": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-benchmark-models",
+        "cursor": "gstack/portable-hosts/cursor/gstack-benchmark-models"
+      }
+    },
+    "gstack-browse": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-browse",
+        "cursor": "gstack/portable-hosts/cursor/gstack-browse"
+      }
+    },
+    "gstack-canary": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-canary",
+        "cursor": "gstack/portable-hosts/cursor/gstack-canary"
+      }
+    },
+    "gstack-captain": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "cursor": "gstack/portable-hosts/cursor/gstack-captain"
+      }
+    },
+    "gstack-careful": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-careful",
+        "cursor": "gstack/portable-hosts/cursor/gstack-careful"
+      }
+    },
+    "gstack-claude-code": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-claude-code",
+        "cursor": "gstack/portable-hosts/cursor/gstack-claude-code"
+      }
+    },
+    "gstack-codex": {
+      "source": "~/.config/opencode/skills",
+      "clients": [
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "cursor": "gstack/portable-hosts/cursor/gstack-codex"
+      }
+    },
+    "gstack-context-restore": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-context-restore",
+        "cursor": "gstack/portable-hosts/cursor/gstack-context-restore"
+      }
+    },
+    "gstack-context-save": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-context-save",
+        "cursor": "gstack/portable-hosts/cursor/gstack-context-save"
+      }
+    },
+    "gstack-cso": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-cso",
+        "cursor": "gstack/portable-hosts/cursor/gstack-cso"
+      }
+    },
+    "gstack-design-consultation": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-design-consultation",
+        "cursor": "gstack/portable-hosts/cursor/gstack-design-consultation"
+      }
+    },
+    "gstack-design-html": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-design-html",
+        "cursor": "gstack/portable-hosts/cursor/gstack-design-html"
+      }
+    },
+    "gstack-design-motion": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-design-motion",
+        "cursor": "gstack/portable-hosts/cursor/gstack-design-motion"
+      }
+    },
+    "gstack-design-review": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-design-review",
+        "cursor": "gstack/portable-hosts/cursor/gstack-design-review"
+      }
+    },
+    "gstack-design-shotgun": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-design-shotgun",
+        "cursor": "gstack/portable-hosts/cursor/gstack-design-shotgun"
+      }
+    },
+    "gstack-deslop-shared-libs": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-deslop-shared-libs",
+        "cursor": "gstack/portable-hosts/cursor/gstack-deslop-shared-libs"
+      }
+    },
+    "gstack-devex-review": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-devex-review",
+        "cursor": "gstack/portable-hosts/cursor/gstack-devex-review"
+      }
+    },
+    "gstack-diagram": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-diagram",
+        "cursor": "gstack/portable-hosts/cursor/gstack-diagram"
+      }
+    },
+    "gstack-document-generate": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-document-generate",
+        "cursor": "gstack/portable-hosts/cursor/gstack-document-generate"
+      }
+    },
+    "gstack-document-release": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-document-release",
+        "cursor": "gstack/portable-hosts/cursor/gstack-document-release"
+      }
+    },
+    "gstack-eval-plan": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-eval-plan",
+        "cursor": "gstack/portable-hosts/cursor/gstack-eval-plan"
+      }
+    },
+    "gstack-freeze": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-freeze",
+        "cursor": "gstack/portable-hosts/cursor/gstack-freeze"
+      }
+    },
+    "gstack-guard": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-guard",
+        "cursor": "gstack/portable-hosts/cursor/gstack-guard"
+      }
+    },
+    "gstack-health": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-health",
+        "cursor": "gstack/portable-hosts/cursor/gstack-health"
+      }
+    },
+    "gstack-ios-clean": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-ios-clean",
+        "cursor": "gstack/portable-hosts/cursor/gstack-ios-clean"
+      }
+    },
+    "gstack-ios-design-review": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-ios-design-review",
+        "cursor": "gstack/portable-hosts/cursor/gstack-ios-design-review"
+      }
+    },
+    "gstack-ios-fix": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-ios-fix",
+        "cursor": "gstack/portable-hosts/cursor/gstack-ios-fix"
+      }
+    },
+    "gstack-ios-qa": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-ios-qa",
+        "cursor": "gstack/portable-hosts/cursor/gstack-ios-qa"
+      }
+    },
+    "gstack-ios-sync": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-ios-sync",
+        "cursor": "gstack/portable-hosts/cursor/gstack-ios-sync"
+      }
+    },
+    "gstack-land-and-deploy": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-land-and-deploy",
+        "cursor": "gstack/portable-hosts/cursor/gstack-land-and-deploy"
+      }
+    },
+    "gstack-landing-report": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-landing-report",
+        "cursor": "gstack/portable-hosts/cursor/gstack-landing-report"
+      }
+    },
+    "gstack-learn": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-learn",
+        "cursor": "gstack/portable-hosts/cursor/gstack-learn"
+      }
+    },
+    "gstack-make-pdf": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-make-pdf",
+        "cursor": "gstack/portable-hosts/cursor/gstack-make-pdf"
+      }
+    },
+    "gstack-modernize": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-modernize",
+        "cursor": "gstack/portable-hosts/cursor/gstack-modernize"
+      }
+    },
+    "gstack-office-hours": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-office-hours",
+        "cursor": "gstack/portable-hosts/cursor/gstack-office-hours"
+      }
+    },
+    "gstack-open-gstack-browser": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-open-gstack-browser",
+        "cursor": "gstack/portable-hosts/cursor/gstack-open-gstack-browser"
+      }
+    },
+    "gstack-pair-agent": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-pair-agent",
+        "cursor": "gstack/portable-hosts/cursor/gstack-pair-agent"
+      }
+    },
+    "gstack-plan-ceo-review": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-plan-ceo-review",
+        "cursor": "gstack/portable-hosts/cursor/gstack-plan-ceo-review"
+      }
+    },
+    "gstack-plan-design-review": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-plan-design-review",
+        "cursor": "gstack/portable-hosts/cursor/gstack-plan-design-review"
+      }
+    },
+    "gstack-plan-devex-review": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-plan-devex-review",
+        "cursor": "gstack/portable-hosts/cursor/gstack-plan-devex-review"
+      }
+    },
+    "gstack-plan-tune": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-plan-tune",
+        "cursor": "gstack/portable-hosts/cursor/gstack-plan-tune"
+      }
+    },
+    "gstack-qa": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-qa",
+        "cursor": "gstack/portable-hosts/cursor/gstack-qa"
+      }
+    },
+    "gstack-qa-only": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-qa-only",
+        "cursor": "gstack/portable-hosts/cursor/gstack-qa-only"
+      }
+    },
+    "gstack-retro": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-retro",
+        "cursor": "gstack/portable-hosts/cursor/gstack-retro"
+      }
+    },
+    "gstack-review": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-review",
+        "cursor": "gstack/portable-hosts/cursor/gstack-review"
+      }
+    },
+    "gstack-runaway-stopper": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-runaway-stopper",
+        "cursor": "gstack/portable-hosts/cursor/gstack-runaway-stopper"
+      }
+    },
+    "gstack-scrape": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-scrape",
+        "cursor": "gstack/portable-hosts/cursor/gstack-scrape"
+      }
+    },
+    "gstack-setup-browser-cookies": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-setup-browser-cookies",
+        "cursor": "gstack/portable-hosts/cursor/gstack-setup-browser-cookies"
+      }
+    },
+    "gstack-setup-deploy": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-setup-deploy",
+        "cursor": "gstack/portable-hosts/cursor/gstack-setup-deploy"
+      }
+    },
+    "gstack-setup-gbrain": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-setup-gbrain",
+        "cursor": "gstack/portable-hosts/cursor/gstack-setup-gbrain"
+      }
+    },
+    "gstack-ship": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-ship",
+        "cursor": "gstack/portable-hosts/cursor/gstack-ship"
+      }
+    },
+    "gstack-skillify": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-skillify",
+        "cursor": "gstack/portable-hosts/cursor/gstack-skillify"
+      }
+    },
+    "gstack-spec": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-spec",
+        "cursor": "gstack/portable-hosts/cursor/gstack-spec"
+      }
+    },
+    "gstack-sync-gbrain": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-sync-gbrain",
+        "cursor": "gstack/portable-hosts/cursor/gstack-sync-gbrain"
+      }
+    },
+    "gstack-test-audit": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-test-audit",
+        "cursor": "gstack/portable-hosts/cursor/gstack-test-audit"
+      }
+    },
+    "gstack-ubicloud": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-ubicloud",
+        "cursor": "gstack/portable-hosts/cursor/gstack-ubicloud"
+      }
+    },
+    "gstack-unfreeze": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-unfreeze",
+        "cursor": "gstack/portable-hosts/cursor/gstack-unfreeze"
+      }
+    },
+    "gstack-upgrade": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude",
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/gstack-upgrade",
+        "codex": "gstack/portable-hosts/codex/gstack-upgrade",
+        "opencode": "gstack/portable-hosts/opencode/gstack-upgrade",
+        "cursor": "gstack/portable-hosts/cursor/gstack-upgrade"
+      }
+    },
+    "gstack-verify": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-verify",
+        "cursor": "gstack/portable-hosts/cursor/gstack-verify"
+      }
+    },
+    "gstack-write-skill": {
+      "source": "~/.codex/skills",
+      "clients": [
+        "codex",
+        "opencode",
+        "cursor"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "opencode": "gstack/portable-hosts/opencode/gstack-write-skill",
+        "cursor": "gstack/portable-hosts/cursor/gstack-write-skill"
+      }
+    },
+    "guard": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/guard"
+      }
     },
     "hallmark": {
       "source": "~/.agents/skills",
@@ -459,6 +1629,16 @@
       },
       "asset_source": "Bundled Hallmark theme previews in references/themes."
     },
+    "health": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/health"
+      }
+    },
     "how": {
       "source": "~/.agents/skills"
     },
@@ -493,6 +1673,56 @@
     "interview-script": {
       "source": "~/.agents/skills"
     },
+    "ios-clean": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/ios-clean"
+      }
+    },
+    "ios-design-review": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/ios-design-review"
+      }
+    },
+    "ios-fix": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/ios-fix"
+      }
+    },
+    "ios-qa": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/ios-qa"
+      }
+    },
+    "ios-sync": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/ios-sync"
+      }
+    },
     "k2": {
       "source": "~/.agents/skills"
     },
@@ -502,8 +1732,38 @@
     "ketchup-video": {
       "source": "~/.agents/skills"
     },
+    "land-and-deploy": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/land-and-deploy"
+      }
+    },
+    "landing-report": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/landing-report"
+      }
+    },
     "launch": {
       "source": "~/.agents/skills"
+    },
+    "learn": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/learn"
+      }
     },
     "learn-taste": {
       "source": "~/.agents/skills"
@@ -517,6 +1777,16 @@
     "make-bot-ui": {
       "source": "~/.agents/skills"
     },
+    "make-pdf": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/make-pdf"
+      }
+    },
     "match-settings-to-the-task": {
       "source": "~/.codex/skills/.system"
     },
@@ -524,16 +1794,30 @@
       "source": "~/.agents/skills"
     },
     "mobbin-best-practices": {
-      "source": "~/.agents/integration-skills (Mobbin)"
+      "source": "~/.agents/integration-skills (Mobbin)",
+      "integration_path": ".agents/integration-skills/mobbin-1.5.0/best-practices"
     },
     "mobbin-plain-writing": {
-      "source": "~/.agents/integration-skills (Mobbin)"
+      "source": "~/.agents/integration-skills (Mobbin)",
+      "integration_path": ".agents/integration-skills/mobbin-1.5.0/plain-writing"
     },
     "mobbin-redesign-screen": {
-      "source": "~/.agents/integration-skills (Mobbin)"
+      "source": "~/.agents/integration-skills (Mobbin)",
+      "integration_path": ".agents/integration-skills/mobbin-1.5.0/redesign-screen"
     },
     "mobbin-search": {
-      "source": "~/.agents/integration-skills (Mobbin)"
+      "source": "~/.agents/integration-skills (Mobbin)",
+      "integration_path": ".agents/integration-skills/mobbin-1.5.0/search"
+    },
+    "modernize": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/modernize"
+      }
     },
     "next-bundle-optimizer": {
       "source": "~/.agents/skills"
@@ -556,6 +1840,26 @@
     "no-prose": {
       "source": "~/.agents/skills"
     },
+    "office-hours": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/office-hours"
+      }
+    },
+    "open-gstack-browser": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/open-gstack-browser"
+      }
+    },
     "openai-docs": {
       "source": "~/.codex/skills/.system",
       "assets": {
@@ -569,8 +1873,80 @@
     "outcome-roadmap": {
       "source": "~/.agents/skills"
     },
+    "pair-agent": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/pair-agent"
+      }
+    },
+    "plan-ceo-review": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/plan-ceo-review"
+      }
+    },
+    "plan-design-review": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/plan-design-review"
+      }
+    },
+    "plan-devex-review": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/plan-devex-review"
+      }
+    },
+    "plan-eng-review": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/plan-eng-review"
+      }
+    },
+    "plan-tune": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/plan-tune"
+      }
+    },
     "playwright": {
-      "source": "~/.agents/skills"
+      "source": "~/.agents/skills",
+      "asset_source": "Installed skill's upstream demonstration images or icon. Image metadata stripped and OCR checked for private text.",
+      "assets": {
+        "assets/playwright.png": "521669f088c838196c6c852ccc9abdd7234d8f37fc9a8a7a9af7db2d50193381"
+      }
+    },
+    "pollymarket": {
+      "notes": "Generalized read-only prediction-market research. Removed private project targeting from source instructions.",
+      "source": "~/.codex/skills"
+    },
+    "polymarket-deep-research": {
+      "notes": "Generalized read-only prediction-market research. Removed private project targeting from source instructions.",
+      "source": "~/.codex/skills"
     },
     "poteto-help": {
       "source": "~/.agents/skills"
@@ -662,6 +2038,26 @@
     "product-strategy": {
       "source": "~/.agents/skills"
     },
+    "qa": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/qa"
+      }
+    },
+    "qa-only": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/qa-only"
+      }
+    },
     "recall": {
       "source": "~/.agents/skills"
     },
@@ -680,11 +2076,41 @@
     "research-plan": {
       "source": "~/.agents/skills"
     },
+    "retro": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/retro"
+      }
+    },
+    "review": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/review"
+      }
+    },
     "review-agent": {
       "source": "~/.codex/skills/.system"
     },
     "review-animations": {
       "source": "~/.agents/skills"
+    },
+    "runaway-stopper": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/runaway-stopper"
+      }
     },
     "sandbox-migrate-to-next": {
       "source": "~/.agents/skills"
@@ -695,17 +2121,67 @@
     "sandbox-stable": {
       "source": "~/.agents/skills"
     },
+    "scrape": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/scrape"
+      }
+    },
     "security-review": {
       "source": "~/.agents/skills"
     },
     "security-threat-model": {
       "source": "~/.agents/skills"
     },
+    "setup-browser-cookies": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/setup-browser-cookies"
+      }
+    },
+    "setup-deploy": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/setup-deploy"
+      }
+    },
+    "setup-gbrain": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/setup-gbrain"
+      }
+    },
     "setup-pstack": {
       "source": "~/.agents/skills"
     },
     "sharpen": {
       "source": "~/.agents/skills"
+    },
+    "ship": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/ship"
+      }
     },
     "show-me-your-work": {
       "source": "~/.agents/skills"
@@ -720,8 +2196,29 @@
       },
       "asset_source": "Bundled Codex system skill icon."
     },
+    "skillify": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/skillify"
+      }
+    },
+    "spec": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/spec"
+      }
+    },
     "startup-workflow": {
-      "source": "~/.agents/skills"
+      "source": "~/.agents/skills",
+      "notes": "Portable design integration instructions replace the account-specific setup snapshot."
     },
     "statechart": {
       "source": "~/.agents/skills"
@@ -747,6 +2244,16 @@
     "swiftui-pro": {
       "source": "~/.agents/skills"
     },
+    "sync-gbrain": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/sync-gbrain"
+      }
+    },
     "systematic-debugging": {
       "source": "~/.agents/skills"
     },
@@ -762,6 +2269,16 @@
     "technical-writing": {
       "source": "~/.agents/skills"
     },
+    "test-audit": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/test-audit"
+      }
+    },
     "test-driven-development": {
       "source": "~/.agents/skills"
     },
@@ -769,7 +2286,11 @@
       "source": "~/.agents/skills"
     },
     "theme-factory": {
-      "source": "~/.agents/skills"
+      "source": "~/.agents/skills",
+      "asset_source": "Bundled Apache-2.0 theme showcase. PDFKit verified ten unencrypted text pages without annotations. Reviewed raw PDF objects and all 22 streams for active content, attachments, and private data.",
+      "assets": {
+        "theme-showcase.pdf": "3e126eca9fe99088051f7cb984c97cedb31c7d9e09ce0ba5d61bd01e70a0d253"
+      }
     },
     "turnstile-spin": {
       "source": "~/.agents/skills"
@@ -780,11 +2301,31 @@
     "typescript-best-practices": {
       "source": "~/.agents/skills"
     },
+    "ubicloud": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/ubicloud"
+      }
+    },
     "ui-ux-audit": {
       "source": "~/.agents/skills"
     },
     "ui-ux-pro-max": {
       "source": "~/.agents/skills"
+    },
+    "unfreeze": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/unfreeze"
+      }
     },
     "unslop": {
       "source": "~/.agents/skills"
@@ -810,11 +2351,22 @@
     "verification-before-completion": {
       "source": "~/.agents/skills"
     },
+    "verify": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/verify"
+      }
+    },
     "viewport-audit": {
       "source": "~/.agents/skills"
     },
     "web-artifacts-builder": {
-      "source": "~/.agents/skills"
+      "source": "~/.agents/skills",
+      "notes": "The 45 starter files in the source archive are included as reviewable text."
     },
     "web-design-guidelines": {
       "source": "~/.agents/skills"
@@ -840,6 +2392,16 @@
     "wrangler": {
       "source": "~/.agents/skills"
     },
+    "write-skill": {
+      "source": "~/.claude/skills/gstack",
+      "clients": [
+        "claude"
+      ],
+      "family": "gstack",
+      "client_paths": {
+        "claude": "gstack/write-skill"
+      }
+    },
     "writing-guidelines": {
       "source": "~/.agents/skills"
     },
@@ -848,143 +2410,316 @@
     }
   },
   "excluded": {
-    ".trash": "Claude skill trash and backup snapshots.",
-    "_gstack-command": "Supplied by optional upstream gstack install.",
-    "ai-router": "Machine-specific router integration.",
-    "autoplan": "Supplied by optional upstream gstack install.",
-    "benchmark": "Supplied by optional upstream gstack install.",
-    "benchmark-models": "Supplied by optional upstream gstack install.",
-    "browse": "Supplied by optional upstream gstack install.",
-    "canary": "Supplied by optional upstream gstack install.",
-    "careful": "Supplied by optional upstream gstack install.",
-    "codex": "Supplied by optional upstream gstack install.",
-    "codex-primary-runtime": "Codex vendor runtime; install with Codex.",
-    "connect-chrome": "Supplied by optional upstream gstack install.",
-    "context-restore": "Supplied by optional upstream gstack install.",
-    "context-save": "Supplied by optional upstream gstack install.",
-    "cso": "Supplied by optional upstream gstack install.",
-    "design-consultation": "Supplied by optional upstream gstack install.",
-    "design-html": "Supplied by optional upstream gstack install.",
-    "design-motion": "Supplied by optional upstream gstack install.",
-    "design-review": "Supplied by optional upstream gstack install.",
-    "design-shotgun": "Supplied by optional upstream gstack install.",
-    "deslop-shared-libs": "Supplied by optional upstream gstack install.",
-    "devex-review": "Supplied by optional upstream gstack install.",
-    "diagram": "Supplied by optional upstream gstack install.",
-    "document-generate": "Supplied by optional upstream gstack install.",
-    "document-release": "Supplied by optional upstream gstack install.",
-    "eval-plan": "Supplied by optional upstream gstack install.",
-    "freeze": "Supplied by optional upstream gstack install.",
-    "gbrain-shared-*": "Machine-specific GBrain integration.",
-    "gstack": "Supplied by optional upstream gstack install.",
-    "gstack-autoplan": "Supplied by optional upstream gstack install.",
-    "gstack-benchmark": "Supplied by optional upstream gstack install.",
-    "gstack-benchmark-models": "Supplied by optional upstream gstack install.",
-    "gstack-browse": "Supplied by optional upstream gstack install.",
-    "gstack-canary": "Supplied by optional upstream gstack install.",
-    "gstack-careful": "Supplied by optional upstream gstack install.",
-    "gstack-claude-code": "Supplied by optional upstream gstack install.",
-    "gstack-codex": "Supplied by optional upstream gstack install.",
-    "gstack-context-restore": "Supplied by optional upstream gstack install.",
-    "gstack-context-save": "Supplied by optional upstream gstack install.",
-    "gstack-cso": "Supplied by optional upstream gstack install.",
-    "gstack-design-consultation": "Supplied by optional upstream gstack install.",
-    "gstack-design-html": "Supplied by optional upstream gstack install.",
-    "gstack-design-motion": "Supplied by optional upstream gstack install.",
-    "gstack-design-review": "Supplied by optional upstream gstack install.",
-    "gstack-design-shotgun": "Supplied by optional upstream gstack install.",
-    "gstack-deslop-shared-libs": "Supplied by optional upstream gstack install.",
-    "gstack-devex-review": "Supplied by optional upstream gstack install.",
-    "gstack-diagram": "Supplied by optional upstream gstack install.",
-    "gstack-document-generate": "Supplied by optional upstream gstack install.",
-    "gstack-document-release": "Supplied by optional upstream gstack install.",
-    "gstack-eval-plan": "Supplied by optional upstream gstack install.",
-    "gstack-freeze": "Supplied by optional upstream gstack install.",
-    "gstack-guard": "Supplied by optional upstream gstack install.",
-    "gstack-health": "Supplied by optional upstream gstack install.",
-    "gstack-ios-clean": "Supplied by optional upstream gstack install.",
-    "gstack-ios-design-review": "Supplied by optional upstream gstack install.",
-    "gstack-ios-fix": "Supplied by optional upstream gstack install.",
-    "gstack-ios-qa": "Supplied by optional upstream gstack install.",
-    "gstack-ios-sync": "Supplied by optional upstream gstack install.",
-    "gstack-land-and-deploy": "Supplied by optional upstream gstack install.",
-    "gstack-landing-report": "Supplied by optional upstream gstack install.",
-    "gstack-learn": "Supplied by optional upstream gstack install.",
-    "gstack-make-pdf": "Supplied by optional upstream gstack install.",
-    "gstack-modernize": "Supplied by optional upstream gstack install.",
-    "gstack-office-hours": "Supplied by optional upstream gstack install.",
-    "gstack-open-gstack-browser": "Supplied by optional upstream gstack install.",
-    "gstack-pair-agent": "Supplied by optional upstream gstack install.",
-    "gstack-plan-ceo-review": "Supplied by optional upstream gstack install.",
-    "gstack-plan-design-review": "Supplied by optional upstream gstack install.",
-    "gstack-plan-devex-review": "Supplied by optional upstream gstack install.",
-    "gstack-plan-tune": "Supplied by optional upstream gstack install.",
-    "gstack-qa": "Supplied by optional upstream gstack install.",
-    "gstack-qa-only": "Supplied by optional upstream gstack install.",
-    "gstack-retro": "Supplied by optional upstream gstack install.",
-    "gstack-review": "Supplied by optional upstream gstack install.",
-    "gstack-runaway-stopper": "Supplied by optional upstream gstack install.",
-    "gstack-scrape": "Supplied by optional upstream gstack install.",
-    "gstack-setup-browser-cookies": "Supplied by optional upstream gstack install.",
-    "gstack-setup-deploy": "Supplied by optional upstream gstack install.",
-    "gstack-setup-gbrain": "Supplied by optional upstream gstack install.",
-    "gstack-ship": "Supplied by optional upstream gstack install.",
-    "gstack-skillify": "Supplied by optional upstream gstack install.",
-    "gstack-spec": "Supplied by optional upstream gstack install.",
-    "gstack-sync-gbrain": "Supplied by optional upstream gstack install.",
-    "gstack-test-audit": "Supplied by optional upstream gstack install.",
-    "gstack-ubicloud": "Supplied by optional upstream gstack install.",
-    "gstack-unfreeze": "Supplied by optional upstream gstack install.",
-    "gstack-upgrade": "Supplied by optional upstream gstack install.",
-    "gstack-verify": "Supplied by optional upstream gstack install.",
-    "gstack-write-skill": "Supplied by optional upstream gstack install.",
-    "guard": "Supplied by optional upstream gstack install.",
-    "health": "Supplied by optional upstream gstack install.",
-    "ios-clean": "Supplied by optional upstream gstack install.",
-    "ios-design-review": "Supplied by optional upstream gstack install.",
-    "ios-fix": "Supplied by optional upstream gstack install.",
-    "ios-qa": "Supplied by optional upstream gstack install.",
-    "ios-sync": "Supplied by optional upstream gstack install.",
-    "land-and-deploy": "Supplied by optional upstream gstack install.",
-    "landing-report": "Supplied by optional upstream gstack install.",
-    "learn": "Supplied by optional upstream gstack install.",
-    "make-pdf": "Supplied by optional upstream gstack install.",
-    "modernize": "Supplied by optional upstream gstack install.",
-    "office-hours": "Supplied by optional upstream gstack install.",
-    "open-gstack-browser": "Supplied by optional upstream gstack install.",
-    "pair-agent": "Supplied by optional upstream gstack install.",
-    "plan-ceo-review": "Supplied by optional upstream gstack install.",
-    "plan-design-review": "Supplied by optional upstream gstack install.",
-    "plan-devex-review": "Supplied by optional upstream gstack install.",
-    "plan-tune": "Supplied by optional upstream gstack install.",
-    "pollymarket": "Trading skill outside this setup.",
-    "polymarket-deep-research": "Trading skill outside this setup.",
-    "qa": "Supplied by optional upstream gstack install.",
-    "qa-only": "Supplied by optional upstream gstack install.",
-    "retro": "Supplied by optional upstream gstack install.",
-    "review": "Supplied by optional upstream gstack install.",
-    "runaway-stopper": "Supplied by optional upstream gstack install.",
-    "scrape": "Supplied by optional upstream gstack install.",
-    "setup-browser-cookies": "Supplied by optional upstream gstack install.",
-    "setup-deploy": "Supplied by optional upstream gstack install.",
-    "setup-gbrain": "Supplied by optional upstream gstack install.",
-    "ship": "Supplied by optional upstream gstack install.",
-    "skillify": "Supplied by optional upstream gstack install.",
-    "spec": "Supplied by optional upstream gstack install.",
-    "sync-gbrain": "Supplied by optional upstream gstack install.",
-    "synced": "Claude synced bucket may contain private state.",
-    "test-audit": "Supplied by optional upstream gstack install.",
-    "ubicloud": "Supplied by optional upstream gstack install.",
-    "unfreeze": "Supplied by optional upstream gstack install.",
-    "verify": "Supplied by optional upstream gstack install.",
-    "write-skill": "Supplied by optional upstream gstack install."
+    ".trash": "Claude backups and deleted-skill snapshots.",
+    "ai-router": "Machine- and account-specific routing enrollment, worker entitlements, billing policy, and Keychain instructions. Set up Jev separately using INSTALL.md.",
+    "best-practices": "Duplicate Mobbin source entry. Installed under the mobbin-best-practices skill name and the integration directory alias.",
+    "codex-primary-runtime": "Empty internal Codex runtime folder.",
+    "gbrain-shared-*": "Generated account-bound enrollment and brain identity. Recreated by the authenticated GBrain integration.",
+    "plain-writing": "Duplicate Mobbin source entry. Installed under the mobbin-plain-writing skill name and the integration directory alias.",
+    "redesign-screen": "Duplicate Mobbin source entry. Installed under the mobbin-redesign-screen skill name and the integration directory alias.",
+    "search": "Duplicate Mobbin source entry. Installed under the mobbin-search skill name and the integration directory alias.",
+    "synced": "Runtime-managed Claude sync mirror, including account-bound content."
   },
   "skipped_files": {
-    "design-taste-frontend/.jev-managed": "Installer marker, cache, or backup.",
-    "hallmark/.steve-installed": "Installer marker, cache, or backup.",
-    "next-dev-loop/.jev-managed": "Installer marker, cache, or backup.",
-    "security-review/.jev-managed": "Installer marker, cache, or backup.",
-    "typesafe-ai/.jev-managed": "Installer marker, cache, or backup."
+    "_gstack-command/.gstack-owned": "Machine-local installation marker.",
+    "a11y-audit/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "anti-ai-slop/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "avoid-ai-design/docs/demo-before.png": "Generated screenshot still shows a source contact value. Regenerate from the included sanitized demonstration HTML.",
+    "brainstorming/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "canvas-design/canvas-fonts/ArsenalSC-OFL.txt": "Original OFL copyright attribution contains an author email. Get the intact notice with its font from Google Fonts.",
+    "canvas-design/canvas-fonts/ArsenalSC-Regular.ttf": "Embedded original author email in font metadata. Get the unmodified family and license from Google Fonts.",
+    "canvas-design/canvas-fonts/EricaOne-OFL.txt": "Original OFL copyright attribution contains an author email. Get the intact notice with its font from Google Fonts.",
+    "canvas-design/canvas-fonts/EricaOne-Regular.ttf": "Embedded original author email in font metadata. Get the unmodified family and license from Google Fonts.",
+    "canvas-design/canvas-fonts/Italiana-OFL.txt": "Original OFL copyright attribution contains an author email. Get the intact notice with its font from Google Fonts.",
+    "canvas-design/canvas-fonts/Italiana-Regular.ttf": "Embedded original author email in font metadata. Get the unmodified family and license from Google Fonts.",
+    "canvas-design/canvas-fonts/PoiretOne-OFL.txt": "Original OFL copyright attribution contains an author email. Get the intact notice with its font from Google Fonts.",
+    "canvas-design/canvas-fonts/PoiretOne-Regular.ttf": "Embedded original author email in font metadata. Get the unmodified family and license from Google Fonts.",
+    "design-taste-frontend/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "dispatching-parallel-agents/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "doc-coauthoring/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "executing-plans/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "finishing-a-development-branch/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "frontend-design/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "gstack/**/test": "Upstream module-specific test fixtures and test data, outside the skill runtime.",
+    "gstack/.agents/skills": "Rendered entries are carried separately under their host-facing names.",
+    "gstack/.agy": "Generated Antigravity host render. Regenerable from the shipped source.",
+    "gstack/.env.example": "Optional environment example. Runtime credentials are configured separately.",
+    "gstack/.git": "Git database and local repository metadata.",
+    "gstack/.gitattributes": "Upstream repository metadata.",
+    "gstack/.github": "Upstream repository CI and release automation, outside the skill runtime.",
+    "gstack/.gitlab-ci.yml": "Upstream CI configuration, outside the skill runtime.",
+    "gstack/.gstack-installed-hosts": "Machine-local installed-host state.",
+    "gstack/.opencode/skills": "Rendered entries are carried separately under their host-facing names.",
+    "gstack/bin/.gstack-cso-*": "Generated machine-local CSO build files.",
+    "gstack/bin/gstack-cso-core": "Generated Bun executable.",
+    "gstack/bin/gstack-cso-launcher": "Generated native launcher.",
+    "gstack/bin/gstack-cso-watchdog": "Generated native watchdog.",
+    "gstack/bin/gstack-global-discover": "Generated Bun executable.",
+    "gstack/browse/dist": "Generated browser executables, bundle and build markers.",
+    "gstack/connect-chrome": "Upstream link alias. Its standalone skill entry is installed separately.",
+    "gstack/design/dist": "Generated Design CLI executable and build markers.",
+    "gstack/docs/designs/multi-agent-wave-2026-10-10/decisions.jsonl": "Runtime state, log, environment or credential-shaped file.",
+    "gstack/docs/designs/multi-agent-wave-2026-10-10/findings.jsonl": "Runtime state, log, environment or credential-shaped file.",
+    "gstack/docs/designs/multi-agent-wave-2026-10-10/tasks.jsonl": "Runtime state, log, environment or credential-shaped file.",
+    "gstack/docs/evals/particle-1-2026-10/rows.jsonl": "Runtime state, log, environment or credential-shaped file.",
+    "gstack/lib/diagram-render/dist": "Generated self-contained diagram renderer. Rebuild from lib/diagram-render.",
+    "gstack/make-pdf/dist": "Generated PDF CLI executable and build markers.",
+    "gstack/node_modules": "Generated package dependencies. Rebuild with Bun.",
+    "gstack/scripts/app/icon.icns": "Binary icon for the standalone gstack app, outside this CLI build.",
+    "gstack/test": "Upstream test and evaluation corpus. Shared source under test/helpers is retained for skills that use it.",
+    "hallmark/.steve-installed": "Generated live skill-manager enrollment marker.",
+    "impeccable/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "mcp-builder/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "next-bundle-optimizer/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "next-cache-components-adoption/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "next-cache-components-optimizer/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "next-dev-loop/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "receiving-code-review/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "requesting-code-review/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "security-review/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "skill-creator/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "startup-workflow/references/local-design-integrations.md": "Original profile and sign-in snapshot replaced by portable design integration instructions.",
+    "subagent-driven-development/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "swift-concurrency/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "swift-testing-expert/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "swiftui-expert-skill/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "swiftui-pro/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "systematic-debugging/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "test-driven-development/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "typesafe-ai/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "ui-ux-pro-max/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "using-git-worktrees/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "ux-ui/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "vercel-react-best-practices/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "verification-before-completion/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "web-artifacts-builder/scripts/shadcn-components.tar.gz": "Duplicate generated archive. Its complete reviewed source is shipped unpacked and copied by init-artifact.sh.",
+    "web-design-guidelines/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "web-interface-guidelines/.steve-installed": "Generated live skill-manager enrollment marker.",
+    "webapp-testing/.jev-managed": "Generated live skill-manager enrollment marker.",
+    "writing-plans/.jev-managed": "Generated live skill-manager enrollment marker."
   },
-  "asset_review": "Raster metadata removed at export. Reviewed PNG, JPEG, and WebP files are pinned to SHA-256 digests. Asset scans also checked for visible private names, filesystem paths, and account addresses."
+  "asset_review": "Reviewed PNG, JPEG, WebP, font and PDF assets are pinned to SHA-256 digests. Newly exported raster references were checked for private names and account data. Fonts and PDF inclusions were checked for account data, licensing and active content where applicable. Per-skill metadata lists asset sources and exceptions are listed under skipped_files.",
+  "sanitized_files": {
+    "gstack-document-generate/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack-document-release/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack-retro/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack-runaway-stopper/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack-ship/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/ARCHITECTURE.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/BROWSER.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/CHANGELOG.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/TODOS.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/bin/gstack-artifacts-url": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/bin/gstack-brain-lock.sh": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/bin/gstack-developer-profile": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/bin/gstack-relink": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/bin/gstack-settings-hook": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/bin/gstack-slug": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/browse/src/cli.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/browse/src/server.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/bun.lock": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/crew/lib/ship-queue-gate.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/crew/lib/ship-queue-train-land.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/crew/lib/ship-queue-train-record.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/crew/lib/ship-queue-train-stamp.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/crew/lib/ship-queue-train.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/design/src/auth.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/REMOTE_BROWSER_ACCESS.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/CONDUCTOR_SESSION_API.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/DESIGN_TOOLS_V1.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/FIX_WAVE_2026_10_06.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/FIX_WAVE_2026_10_12.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/FOLLOWUP_WAVE_2026_10_07.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/GCOMPACTION.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/GSTACK_FIELD_WAVE_2026_10_12.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/RELIABILITY_FOLLOWUPS_2026_10.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/SEVERE_FIX_WAVE_2026_10.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/SIDEBAR_MESSAGE_FLOW.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/SYNC_GBRAIN_BATCH_INGEST.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/fork-port-residual-2026-09/records-other.json": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/designs/fork-port-residual-2026-09/residual-index-lite.json": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/hosts.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/loadouts.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/skill-routing-and-contracts.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/skills.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/state-root.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/docs/troubleshooting.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/document-generate/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/document-generate/SKILL.md.tmpl": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/document-release/sections/release-body.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/hosts/claude.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/hosts/codex.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/hosts/factory.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/hosts/gbrain.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/hosts/hermes.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/hosts/openclaw.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/cso/images/postgresql-ready": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/cso/images/run-postgresql": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/cso/preparation.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/gbrain-supabase-provision.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/gstack-memory-helpers.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/harness-register.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/redact-engine.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/redact-patterns.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/restamp.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/review-sweep.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/lib/ship-receipt-depth.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/package.json": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-autoplan/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-autoplan/plan-eng-review.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-autoplan/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-benchmark-models/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-benchmark/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-browse/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-canary/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-canary/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-captain/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-captain/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-careful/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-claude-code/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-claude-code/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-codex/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-codex/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-context-restore/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-context-restore/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-context-save/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-context-save/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-cso/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-consultation/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-consultation/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-html/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-html/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-motion/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-motion/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-review/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-review/sections/build-loop.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-review/sections/craft-audit.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-review/sections/outside-voices.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-review/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-review/sections/test-bootstrap.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-shotgun/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-design-shotgun/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-deslop-shared-libs/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-devex-review/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-devex-review/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-diagram/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-document-generate/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-document-generate/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-document-release/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-document-release/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-eval-plan/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-eval-plan/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-freeze/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-guard/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-health/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-health/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-clean/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-clean/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-design-review/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-design-review/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-fix/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-fix/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-qa/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-qa/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-sync/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ios-sync/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-land-and-deploy/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-land-and-deploy/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-landing-report/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-landing-report/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-learn/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-learn/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-make-pdf/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-modernize/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-modernize/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-office-hours/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-office-hours/sections/design-and-handoff.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-office-hours/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-office-hours/sections/second-opinion.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-office-hours/sections/visual-design.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-open-gstack-browser/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-pair-agent/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-pair-agent/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-ceo-review/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-ceo-review/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-ceo-review/sections/review-sections.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-design-review/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-design-review/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-devex-review/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-devex-review/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-tune/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-plan-tune/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-qa-only/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-qa-only/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-qa/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-qa/sections/browser-setup.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-qa/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-qa/sections/test-bootstrap.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-retro/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-retro/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-review/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-review/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-runaway-stopper/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-scrape/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-setup-browser-cookies/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-setup-deploy/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-setup-deploy/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-setup-gbrain/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-setup-gbrain/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/adversarial.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/apple-release.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/budget-handoff.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/capy-pr.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/changelog.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/documentation.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/greptile-early.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/greptile.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/handoff.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/measure.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/plan-completion.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/pr-body.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/review-army.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/shared-code-reuse.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/test-coverage.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ship/sections/tests.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-skillify/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-skillify/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-spec/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-spec/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-sync-gbrain/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-sync-gbrain/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-test-audit/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-test-audit/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ubicloud/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-ubicloud/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-unfreeze/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-upgrade/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-verify/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-write-skill/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/cursor/gstack-write-skill/sections/preamble.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/opencode/gstack-document-generate/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/opencode/gstack-document-release/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/opencode/gstack-retro/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/opencode/gstack-runaway-stopper/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/portable-hosts/opencode/gstack-ship/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/retro/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/retro/SKILL.md.tmpl": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/runaway-stopper/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/runaway-stopper/SKILL.md.tmpl": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/scripts/garry-output-comparison.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/scripts/resolvers/utility.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/scripts/skill-gates-smoke.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/scripts/ubicloud/ubi-runner.sh": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/ship/SKILL.md": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/test/helpers/auq-sdk-capture.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/test/helpers/docsync-fixture.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/test/helpers/hermetic-env.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/test/helpers/providers/gateway.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/test/helpers/setup-gbrain-sandbox.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/test/helpers/test-value-fixture.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/test/helpers/touchfiles-data.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals.",
+    "gstack/test/helpers/ubi-runner-fake-vm.ts": "Sanitized upstream examples, contacts, absolute paths or scanner-ambiguous runtime literals."
+  }
 }

@@ -1,0 +1,6 @@
+interface:
+  display_name: "gstack-design-motion"
+  short_description: "Design motion: animate an approved design into a seamless MP4 and GIF loop. Sources: a /design-shotgun PNG, a..."
+  default_prompt: "Use gstack-design-motion for this task."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "gstack-review"
+  short_description: "Use when you review this PR's diff. Checks it for SQL safety, LLM trust boundaries, conditional side effects and..."
+  default_prompt: "Use $gstack-review to review this diff against its base before it lands: find the bugs that pass CI and break in production, fix the clear ones, and list what remains."
+policy:
+  allow_implicit_invocation: true
